@@ -49,7 +49,7 @@ escrito — não como pasta com *hello world*.
 Ninguém domina 100 linguagens de forma absoluta. O que estes repositórios
 demonstram, e declaram em cada README:
 
-- **profundidade real** em um núcleo de linguagens (hoje **70**, contadas por
+- **profundidade real** em um núcleo de linguagens (hoje **71**, contadas por
   ferramenta e não à mão — ver a seção 2);
 - **fluência de leitura, porte e avaliação de trade-off** nas demais.
 
@@ -60,12 +60,12 @@ profundidade é descoberto na primeira pergunta técnica.
 
 ## 2. Onde está, medido em 2026-11-16
 
-**70 linguagens distintas, de uma meta declarada de 100.** O número vem da
+**71 linguagens distintas, de uma meta declarada de 100.** O número vem da
 ferramenta, não da mão:
 
     lua5.4 lua/cobertura.lua lua/registro.lua --roadmap ../poliglota/ROADMAP.md
 
-Rodada em `p12-toolbelt/`. A soma por projeto dá **76**; as distintas são 70, e a diferença são **cinco
+Rodada em `p12-toolbelt/`. A soma por projeto dá **77**; as distintas são 71, e a diferença são **cinco
 sobreposições**: GraphQL (P04 e P10), Python (P05 e P10), Rust (P01 e P03),
 SQL (P05, P10 e P13) e Scala (P03 e P05).
 
@@ -99,9 +99,9 @@ porque **Rust é a única sobreposição** (P01 e P03), e a ferramenta desconta.
 | **100** | `meta` em `registro.lua` | a meta de linguagens de fato — é contra esta que se mede |
 | ~130 | prosa original do ROADMAP | número de divulgação, nunca foi contado. **Não use** |
 
-**70 de 100 — 70 %. Faltam 30.**
+**71 de 100 — 71 %. Faltam 29.**
 
-### As 70, com a evidência ao lado
+### As 71, com a evidência ao lado
 
 | # | linguagem | projeto | evidência |
 |---|---|---|---|
@@ -175,6 +175,7 @@ porque **Rust é a única sobreposição** (P01 e P03), e a ferramenta desconta.
 | 68 | Prolog | P02 | `ports/prolog/forge_types.pl`: o `=/2` **não faz teste de ocorrência**, e o ganho veio do parser (DCG), não da unificação |
 | 69 | Racket | P02 | `ports/racket/forge-check.rkt`: `var` e `app` são **formas de padrão do `match`**, e o sombreamento é silencioso |
 | 70 | Common Lisp | P02 | `ports/lisp/forge-check.lisp`: não ter `match` custa **18 linhas**, e o `etypecase` não tem curinga |
+| 71 | Standard ML | P02 | `ports/sml/forge-check.sml`: fecha a família ML — os quatro dialetos dentro de **29 linhas** |
 
 ### A convenção de contagem mudou — e por quê
 
@@ -204,7 +205,7 @@ projetadas **e** implementadas, com gramática, montador e compilador.
 | projeto | planejadas | feitas | o que falta |
 |---|---|---|---|
 | P01 metal-vm | 12 | **12 — completo** | — |
-| P02 forge-lang | 15 | **6** — 40 % | Lean 4, Scheme, WebAssembly, e mais |
+| P02 forge-lang | 15 | **7** — 47 % | Lean 4, Scheme, WebAssembly, e mais |
 | P03 otp-mesh | 8 | **8 — completo** | — |
 | P04 webstack | 10 | 0 | tudo |
 | P05 datalab | 10 | **9** — 90 % | Wolfram (**bloqueado por cadastro**) |
