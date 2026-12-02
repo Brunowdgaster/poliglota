@@ -203,11 +203,36 @@ Ficam em caches ou em diretórios do projeto, e **não** no sistema.
 |---|---|---|
 | `kuzu`, `rdflib`, `owlrl`, `graphql-core` | `p10-query-lab/.venv` (44 MB) | Cypher, SPARQL e GraphQL do p10 |
 | `blockly` | `~/.cache/p14-first-code` (34 MB) | Blockly do p14 |
+| `vyper`, `py-solc-x`, `titanoboa` | `p11-chain/.venv` (**181 MB**) | Solidity e Vyper do p11 |
+| `solc-v0.8.28` | `~/.solcx` (**15 MB**) | o compilador Solidity, **baixado** pelo py-solc-x |
+
+> O `~/.solcx` é o único item desta tabela que **não** fica num diretório do
+> projeto: o `py-solc-x` guarda os compiladores baixados no home do usuário,
+> para compartilhá-los entre projetos. Como só o p11 usa Solidity, remover a
+> pasta inteira é seguro — e o comando está na seção de remoção.
+>
+> E ele é a única parte do p11 que precisa de **rede**. Por isso o
+> `python/compila.py` é um passo separado: uma falha de rede dentro de um teste
+> apareceria como "divergiu", com a causa a três camadas de distância.
 
 As versões são **fixas** em `requirements.txt` e `package-lock.json`. O motivo
 está nos READMEs: a suíte do p10 afirma que o SPARQL 1.1 **recusa** `{1,3}`, e
 uma versão futura do rdflib que aceitasse como extensão tornaria a
 documentação errada em silêncio.
+
+### E a assimetria entre os dois compiladores do p11
+
+Vale registrar porque ela decidiu o desenho do projeto:
+
+| | o que é | como chega |
+|---|---|---|
+| **Vyper** | pacote Python | `pip install vyper` — e a API fica em processo |
+| **Solidity** | binário C++ | o `py-solc-x` **baixa** da página de releases |
+
+A versão do `solc` é **fixa em 0.8.28**, igual ao `pragma` do contrato. O
+`py-solc-x` instalaria a mais nova por padrão, e aí duas execuções em dias
+diferentes compararia **compiladores diferentes** contra o mesmo Vyper — o que
+mediria a evolução do `solc` em vez da diferença entre as linguagens.
 
 ### Por que o Blockly fica num cache fora de `/mnt/c`
 
@@ -474,7 +499,19 @@ outubro e novembro, e **não devem ser removidos por esta lista**.
 rm -rf ~/t14 ~/ucblogo-fonte ~/blockly-teste
 ```
 
-### 7. O venv do p10
+### 7. O que o p11-chain instalou — 196 MB
+
+```bash
+rm -rf p11-chain/.venv      # 181 MB: vyper, py-solc-x, titanoboa
+rm -rf ~/.solcx             # 15 MB: o solc 0.8.28 baixado
+```
+
+O `~/.solcx` fica no home e não no projeto, porque o `py-solc-x` compartilha os
+compiladores baixados entre projetos. Só o p11 usa Solidity, então remover a
+pasta inteira é seguro — se outro projeto passar a usar, esta linha precisa
+mudar.
+
+### 8. O venv do p10
 
 Ele mora dentro do repositório, então sai com ele:
 
