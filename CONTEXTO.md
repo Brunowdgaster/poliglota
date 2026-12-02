@@ -49,7 +49,7 @@ escrito — não como pasta com *hello world*.
 Ninguém domina 100 linguagens de forma absoluta. O que estes repositórios
 demonstram, e declaram em cada README:
 
-- **profundidade real** em um núcleo de linguagens (hoje **71**, contadas por
+- **profundidade real** em um núcleo de linguagens (hoje **73**, contadas por
   ferramenta e não à mão — ver a seção 2);
 - **fluência de leitura, porte e avaliação de trade-off** nas demais.
 
@@ -60,12 +60,12 @@ profundidade é descoberto na primeira pergunta técnica.
 
 ## 2. Onde está, medido em 2026-11-16
 
-**71 linguagens distintas, de uma meta declarada de 100.** O número vem da
+**73 linguagens distintas, de uma meta declarada de 100.** O número vem da
 ferramenta, não da mão:
 
     lua5.4 lua/cobertura.lua lua/registro.lua --roadmap ../poliglota/ROADMAP.md
 
-Rodada em `p12-toolbelt/`. A soma por projeto dá **77**; as distintas são 71, e a diferença são **cinco
+Rodada em `p12-toolbelt/`. A soma por projeto dá **79**; as distintas são 73, e a diferença são **cinco
 sobreposições**: GraphQL (P04 e P10), Python (P05 e P10), Rust (P01 e P03),
 SQL (P05, P10 e P13) e Scala (P03 e P05).
 
@@ -99,9 +99,9 @@ porque **Rust é a única sobreposição** (P01 e P03), e a ferramenta desconta.
 | **100** | `meta` em `registro.lua` | a meta de linguagens de fato — é contra esta que se mede |
 | ~130 | prosa original do ROADMAP | número de divulgação, nunca foi contado. **Não use** |
 
-**71 de 100 — 71 %. Faltam 29.**
+**73 de 100 — 73 %. Faltam 27.**
 
-### As 71, com a evidência ao lado
+### As 73, com a evidência ao lado
 
 | # | linguagem | projeto | evidência |
 |---|---|---|---|
@@ -176,6 +176,8 @@ porque **Rust é a única sobreposição** (P01 e P03), e a ferramenta desconta.
 | 69 | Racket | P02 | `ports/racket/forge-check.rkt`: `var` e `app` são **formas de padrão do `match`**, e o sombreamento é silencioso |
 | 70 | Common Lisp | P02 | `ports/lisp/forge-check.lisp`: não ter `match` custa **18 linhas**, e o `etypecase` não tem curinga |
 | 71 | Standard ML | P02 | `ports/sml/forge-check.sml`: fecha a família ML — os quatro dialetos dentro de **29 linhas** |
+| 72 | Solidity | P11 | `Cofre.sol`: o guarda de reentrância escrito à mão — e o cofre sem ele deixa **drenar 3 ETH** |
+| 73 | Vyper | P11 | `cofre.vy`: **não tem `/`** para inteiros; o `//` do Python com semântica de EVM |
 
 ### A convenção de contagem mudou — e por quê
 
@@ -214,7 +216,7 @@ projetadas **e** implementadas, com gramática, montador e compilador.
 | P08 tri-mobile | 5 | 0 | tudo |
 | P09 silicon | 8 | 0 | tudo |
 | P10 query-lab | 8 | **8 — completo** | — |
-| P11 chain | 6 | 0 | tudo |
+| P11 chain | 5 | **2** — 40 % | Move, Cairo, Rust (nenhum depende de cadastro) |
 | P12 toolbelt | 11 | **11 — completo** | — |
 | P13 legacy-bridge | 9 | **5** — 56 % | PL/I (**precisa de permissão**); RPG, ABAP, Apex (**bloqueados por cadastro**) |
 | P14 first-code | 5 | **5 — completo** | — |
