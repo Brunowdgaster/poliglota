@@ -75,7 +75,7 @@ do log do apt (`/var/log/apt/history.log`), não de memória.
 | `fp-compiler` | 2026-11-15 | Pascal do p14-first-code | GPL |
 | `ucblogo` | 2026-11-15 | Logo do p14 | GPL |
 | `xvfb` | 2026-11-15 | **necessário** para o Logo — ver abaixo | MIT |
-| `nodejs`, `npm` | 2026-11-15 | Blockly do p14 | MIT |
+| `nodejs`, `npm` | 2026-11-15 | Blockly do p14 — e **o `wat2wasm` vem daqui**, ver abaixo | MIT |
 | `squeak-vm`, `etoys` | 2026-11-15 | tentativa de Smalltalk que **não funcionou** | MIT |
 | `libreoffice-core`, `libreoffice-calc`, `libreoffice-script-provider-python` | 2026-11-15 | **LibreOffice Basic** do p12 — ver abaixo | MPL-2.0 |
 | `unzip` | 2026-11-14 | extrair o V | Info-ZIP |
@@ -111,6 +111,35 @@ Foram instalados para tentar rodar Smalltalk sem interface. **Não funcionou**:
 a VM sobe (`squeakvm -version` responde) mas a imagem do Etoys ignora o
 arquivo `.st` passado como argumento, e nada é avaliado. Ficam registrados
 aqui porque estão instalados, não porque sejam usados.
+
+### `wat2wasm` não foi instalado: veio de carona no `npm`
+
+O porte em WebAssembly do p01 (`ports/wasm/fvm.wat`) precisa do `wat2wasm`
+para montar o `.wasm`, e ele já estava na máquina. Não por ter sido instalado:
+
+```
+wabt:amd64 (1.0.36+dfsg+~cs1.0.36-2ubuntu1, automatic)
+```
+
+O `automatic` diz que o apt o trouxe como **dependência** — da transação que
+instalou `npm`, em 2026-11-15, para o Blockly do p14. O `apt-mark showmanual`
+confirma que `wabt` não está entre os pedidos explicitamente.
+
+Duas consequências, e as duas importam para a lista de remoção:
+
+1. **não há nada a mais a desinstalar.** Remover `nodejs` e `npm` leva o
+   `wabt` junto, porque ele é automático. A linha de cima da tabela cobre os
+   dois;
+
+2. **mas a dependência é invisível no código.** Quem purgar o `npm` para
+   recuperar disco quebra o build do porte em WebAssembly, e a mensagem vai
+   ser `wat2wasm: command not found` — que não menciona npm em lugar nenhum.
+   O `ports/wasm/constroi.sh` por isso diz a instalação explícita
+   (`sudo apt-get install wabt`) em vez de deixar o erro cru.
+
+A CI do p01 **instala `wabt` de propósito**, e não confia nessa carona: o
+runner do GitHub tem node na imagem, mas um pacote automático de hoje pode
+deixar de ser dependência amanhã.
 
 ## Instalados fora do apt
 
