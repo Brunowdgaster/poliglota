@@ -60,7 +60,7 @@ profundidade é descoberto na primeira pergunta técnica.
 
 ## 2. Onde está, medido em 2026-11-16
 
-**76 linguagens distintas, de uma meta declarada de 100.** O número vem da
+**79 linguagens distintas, de uma meta declarada de 100.** O número vem da
 ferramenta, não da mão:
 
     lua5.4 lua/cobertura.lua lua/registro.lua --roadmap ../poliglota/ROADMAP.md
@@ -99,7 +99,7 @@ porque **Rust é a única sobreposição** (P01 e P03), e a ferramenta desconta.
 | **100** | `meta` em `registro.lua` | a meta de linguagens de fato — é contra esta que se mede |
 | ~130 | prosa original do ROADMAP | número de divulgação, nunca foi contado. **Não use** |
 
-**76 de 100 — 76 %. Faltam 24.**
+**79 de 100 — 79 %. Faltam 21.**
 
 ### As 76, com a evidência ao lado
 
@@ -181,6 +181,9 @@ porque **Rust é a única sobreposição** (P01 e P03), e a ferramenta desconta.
 | 74 | OpenCL | P06 | `kernel.cl`: o único que **executa** aqui, via POCL na CPU — 2,53e-12 do C |
 | 75 | GLSL | P06 | `kernel.comp`: SPIR-V, 10 Load / 3 Store |
 | 76 | HLSL | P06 | `kernel.hlsl`: o mesmo cálculo em 3 Load / 1 Store — **sequência aritmética idêntica** |
+| 77 | Verilog | P09 | `alu.v`: `>>>` só é aritmético com `$signed()` — **compila igual sem ele** |
+| 78 | SystemVerilog | P09 | `alu.sv`: `always_comb` **exige** o que `always @(*)` só sugere |
+| 79 | VHDL | P09 | `alu.vhd`: `signed`/`unsigned` são **tipos** — misturar não compila |
 
 ### A convenção de contagem mudou — e por quê
 
@@ -217,7 +220,7 @@ projetadas **e** implementadas, com gramática, montador e compilador.
 | P06 gpu-arena | 8 | **4** — 50 % | WGSL (livre); CUDA/Triton/Metal (**bloqueados por hardware**) |
 | P07 engine | 6 | 0 | tudo |
 | P08 tri-mobile | 5 | 0 | tudo |
-| P09 silicon | 8 | 0 | tudo |
+| P09 silicon | 8 | **4** — 50 % | Assembly, Rust, MicroPython, Tcl (nenhum bloqueado) |
 | P10 query-lab | 8 | **8 — completo** | — |
 | P11 chain | 5 | **2** — 40 % | Move, Cairo, Rust (nenhum depende de cadastro) |
 | P12 toolbelt | 11 | **11 — completo** | — |
@@ -341,7 +344,8 @@ duas imagens de contêiner de vários gigabytes.
 | 2 | **P13**: SQL, PL/I | +1 | o SQL não acrescenta distinta (já conta no P10) mas fecha mais um; o PL/I precisa do Iron Spring |
 | 3 | **P13**: SQL | +0 | a mesma regra como consulta; não acrescenta linguagem distinta (SQL já conta no P10), mas fecha o P13 em 5 de 9 e o `sqlite3` já está instalado |
 | 4 | **P06** gpu-arena | +8 | CUDA funciona no WSL2, mas **Triton exige compute capability ≥ 7.0** e a MX150 é 6.1 → Colab |
-| 5 | P07, P08, P09, P11 | ~25 | produtos maiores; o P08 depende de macOS para uma das vias |
+| 5 | P07, P08, P11 | ~17 | produtos maiores; o P08 depende de macOS para uma das vias |
+| — | ~~P09~~ | — | **feito em 2026-12-02**: 4 de 8 (Verilog, SystemVerilog, VHDL, C), CI estrita verde |
 | 6 | **P02** restante | +12 | provas em Lean/Coq/Agda/Idris: o trabalho mais caro de todos, e o de maior valor técnico |
 
 O **PL/I, RPG, ABAP e Apex** do P13 ficam fora desta ordem de propósito:

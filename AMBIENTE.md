@@ -58,6 +58,7 @@ do log do apt (`/var/log/apt/history.log`), não de memória.
 | `clojure` | 2026-11-14 | o `agent` vs GenServer do p03 | EPL-1.0 |
 | `docker.io` | 2026-11-14 | a imagem `scratch` de 8,63 MB do p03 | Apache-2.0 |
 | `nim`, `gnat`, `ldc`, `dub` | 2026-11-14 | portes Nim, Ada e D do p01 | variados, livres |
+| `verilator`, `iverilog`, `ghdl` | 2026-12-02 | as três linguagens de hardware do p09-silicon, **simuladas em CPU** | GPL / LGPL |
 | `clang` | 2026-11-14 | o Odin precisa dele como *linker* | NCSA |
 | `ocaml` | 2026-11-14 | o porte OCaml do p02 | LGPL-2.1 |
 | `dotnet-sdk-10.0` | 2026-11-14 | o porte F# do p02 | MIT |
@@ -458,13 +459,35 @@ sudo apt-get purge -y \
   squeak-vm etoys \
   libreoffice-core libreoffice-calc libreoffice-script-provider-python \
   rustc cargo rustfmt rust-clippy golang-go \
-  linux-tools-common linux-tools-generic
+  linux-tools-common linux-tools-generic \n  verilator iverilog ghdl ghdl-mcode ghdl-common
 sudo apt-get autoremove --purge -y
 ```
 
 **Não** estão na lista, de propósito: `build-essential`, `cmake`,
 `python3-pip`, `python3-venv` e `unzip` — são ferramentas de uso geral que
 provavelmente existiam antes, ou que outra coisa na máquina usa.
+
+### As três ferramentas de hardware — 52 MB medidos
+
+```
+verilator        30,5 MB      ghdl-mcode        6,7 MB
+iverilog          6,7 MB      ghdl-common       2,4 MB
+ccache            1,7 MB      libsystemc-dev    2,4 MB
+libsystemc        1,7 MB      libfmt10 + libhiredis  0,3 MB
+-------------------------------------------------------
+TOTAL                                          52 MB
+```
+
+Medido com `dpkg-query -Wf '${Installed-Size}'` sobre os dez pacotes que
+`apt-get --just-print autoremove` diz que sairiam — não estimado.
+
+São as três ferramentas **mais baratas** de todo o ambiente: 52 MB contra os
+13,8 GB do Oracle e os 8,0 GB da store do Nix. O `ccache` e o `libsystemc`
+vêm por dependência do Verilator, não por escolha.
+
+O `ghdl` sozinho ocupa **0 MB**: é metapacote, e o conteúdo está em
+`ghdl-mcode`. Isso importa na hora de purgar — `apt-get purge ghdl` deixaria
+`ghdl-mcode` e `ghdl-common` para trás, e os dois estão na lista por isso.
 
 ### O Java tem duas versões, e só uma foi pedida
 
