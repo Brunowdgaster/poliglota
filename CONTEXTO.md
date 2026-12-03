@@ -60,7 +60,7 @@ profundidade é descoberto na primeira pergunta técnica.
 
 ## 2. Onde está, medido em 2026-11-16
 
-**79 linguagens distintas, de uma meta declarada de 100.** O número vem da
+**80 linguagens distintas, de uma meta declarada de 100.** O número vem da
 ferramenta, não da mão:
 
     lua5.4 lua/cobertura.lua lua/registro.lua --roadmap ../poliglota/ROADMAP.md
@@ -99,7 +99,7 @@ porque **Rust é a única sobreposição** (P01 e P03), e a ferramenta desconta.
 | **100** | `meta` em `registro.lua` | a meta de linguagens de fato — é contra esta que se mede |
 | ~130 | prosa original do ROADMAP | número de divulgação, nunca foi contado. **Não use** |
 
-**79 de 100 — 79 %. Faltam 21.**
+**80 de 100 — 80 %. Faltam 20.**
 
 ### As 76, com a evidência ao lado
 
@@ -184,6 +184,7 @@ porque **Rust é a única sobreposição** (P01 e P03), e a ferramenta desconta.
 | 77 | Verilog | P09 | `alu.v`: `>>>` só é aritmético com `$signed()` — **compila igual sem ele** |
 | 78 | SystemVerilog | P09 | `alu.sv`: `always_comb` **exige** o que `always @(*)` só sugere |
 | 79 | VHDL | P09 | `alu.vhd`: `signed`/`unsigned` são **tipos** — misturar não compila |
+| 80 | Scheme | P02 | `ports/scheme/forge-check.scm`: 69 % do custo é **biblioteca padrão**, não o `match` — e o MIT cobrou um import que o Guile aceitava |
 
 ### A convenção de contagem mudou — e por quê
 
@@ -213,7 +214,7 @@ projetadas **e** implementadas, com gramática, montador e compilador.
 | projeto | planejadas | feitas | o que falta |
 |---|---|---|---|
 | P01 metal-vm | 12 | **12 — completo** | — |
-| P02 forge-lang | 15 | **7** — 47 % | Lean 4, Scheme, WebAssembly, e mais |
+| P02 forge-lang | 15 | **8** — 53 % | Lean 4, Coq, Agda, Idris, Isabelle, TLA+, WebAssembly, Clojure (nenhum bloqueado; Isabelle e o unico sem pacote no apt) |
 | P03 otp-mesh | 8 | **8 — completo** | — |
 | P04 webstack | 10 | 0 | tudo |
 | P05 datalab | 10 | **9** — 90 % | Wolfram (**bloqueado por cadastro**) |

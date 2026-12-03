@@ -59,6 +59,8 @@ do log do apt (`/var/log/apt/history.log`), não de memória.
 | `docker.io` | 2026-11-14 | a imagem `scratch` de 8,63 MB do p03 | Apache-2.0 |
 | `nim`, `gnat`, `ldc`, `dub` | 2026-11-14 | portes Nim, Ada e D do p01 | variados, livres |
 | `verilator`, `iverilog`, `ghdl` | 2026-12-02 | as três linguagens de hardware do p09-silicon, **simuladas em CPU** | GPL / LGPL |
+| `guile-3.0`, `mit-scheme` | 2026-12-02 | os **dois** Schemes do porte R7RS do p02-forge-lang | LGPL-3 / GPL-2 |
+| `chezscheme` | 2026-12-02 | tentado como segundo Scheme e **não serviu** — é R6RS, não traz `(scheme base)` | Apache-2.0 |
 | `clang` | 2026-11-14 | o Odin precisa dele como *linker* | NCSA |
 | `ocaml` | 2026-11-14 | o porte OCaml do p02 | LGPL-2.1 |
 | `dotnet-sdk-10.0` | 2026-11-14 | o porte F# do p02 | MIT |
@@ -459,13 +461,32 @@ sudo apt-get purge -y \
   squeak-vm etoys \
   libreoffice-core libreoffice-calc libreoffice-script-provider-python \
   rustc cargo rustfmt rust-clippy golang-go \
-  linux-tools-common linux-tools-generic \n  verilator iverilog ghdl ghdl-mcode ghdl-common
+  linux-tools-common linux-tools-generic \n  verilator iverilog ghdl ghdl-mcode ghdl-common \n  guile-3.0 guile-3.0-libs mit-scheme chezscheme
 sudo apt-get autoremove --purge -y
 ```
 
 **Não** estão na lista, de propósito: `build-essential`, `cmake`,
 `python3-pip`, `python3-venv` e `unzip` — são ferramentas de uso geral que
 provavelmente existiam antes, ou que outra coisa na máquina usa.
+
+### Os dois Schemes — 115 MB medidos, e um que foi instalado por nada
+
+```
+mit-scheme       56,3 MB      guile-3.0-libs   53,5 MB
+chezscheme        4,8 MB      guile-3.0         0,1 MB
+-----------------------------------------------------
+TOTAL                                         115 MB
+```
+
+O `guile-3.0` ocupa **0,1 MB**: o conteúdo está em `guile-3.0-libs`, e purgar
+só o primeiro deixaria 53,5 MB para trás. É o mesmo padrão do `ghdl`
+(metapacote de 0 MB), e os dois estão na lista de purga por isso.
+
+**O `chezscheme` está na lista e nunca foi usado**, de propósito registrado:
+ele foi instalado para servir de segundo Scheme e **não serviu** — implementa
+R6RS e não traz as bibliotecas do R7RS. Deixá-lo fora da lista esconderia
+4,8 MB que entraram na máquina por uma hipótese que não se confirmou. Uma
+tentativa refutada ocupa disco igual.
 
 ### As três ferramentas de hardware — 52 MB medidos
 
