@@ -60,7 +60,7 @@ profundidade é descoberto na primeira pergunta técnica.
 
 ## 2. Onde está, medido em 2026-11-16
 
-**82 linguagens distintas, de uma meta declarada de 100.** O número vem da
+**83 linguagens distintas, de uma meta declarada de 100.** O número vem da
 ferramenta, não da mão:
 
     lua5.4 lua/cobertura.lua lua/registro.lua --roadmap ../poliglota/ROADMAP.md
@@ -99,7 +99,7 @@ porque **Rust é a única sobreposição** (P01 e P03), e a ferramenta desconta.
 | **100** | `meta` em `registro.lua` | a meta de linguagens de fato — é contra esta que se mede |
 | ~130 | prosa original do ROADMAP | número de divulgação, nunca foi contado. **Não use** |
 
-**82 de 100 — 82 %. Faltam 18.**
+**83 de 100 — 83 %. Faltam 17.**
 
 ### As 76, com a evidência ao lado
 
@@ -187,6 +187,7 @@ porque **Rust é a única sobreposição** (P01 e P03), e a ferramenta desconta.
 | 80 | Scheme | P02 | `ports/scheme/forge-check.scm`: 69 % do custo é **biblioteca padrão**, não o `match` — e o MIT cobrou um import que o Guile aceitava |
 | 81 | Coq | P02 | `proofs/coq/Ocorrencia.v`: **prova** que o teste de ocorrência é necessidade lógica — `Print Assumptions` sem nenhum axioma |
 | 82 | WebAssembly | P01 | `ports/wasm/fvm.wat`: 557 linhas de WAT à mão, **10/10**. Não existe `switch`: a ordem dos opcodes vive no **aninhamento** de 24 blocos |
+| 83 | Forth | P01 | `ports/forth/fvm.fs`: **11/11**. `EXECUTE` sobre token é *computed goto* **no padrão** — e uma sonda achou que `-7 2 /` dá **-4** no gforth e **-3** em C |
 
 ### A convenção de contagem mudou — e por quê
 

@@ -76,6 +76,7 @@ do log do apt (`/var/log/apt/history.log`), não de memória.
 | `ucblogo` | 2026-11-15 | Logo do p14 | GPL |
 | `xvfb` | 2026-11-15 | **necessário** para o Logo — ver abaixo | MIT |
 | `nodejs`, `npm` | 2026-11-15 | Blockly do p14 — e **o `wat2wasm` vem daqui**, ver abaixo | MIT |
+| `gforth` (+ `gforth-common`, `gforth-lib`) | 2026-12-03 | o décimo porte da VM do p01 — **2,9 MB medidos** | GPL-3.0 |
 | `squeak-vm`, `etoys` | 2026-11-15 | tentativa de Smalltalk que **não funcionou** | MIT |
 | `libreoffice-core`, `libreoffice-calc`, `libreoffice-script-provider-python` | 2026-11-15 | **LibreOffice Basic** do p12 — ver abaixo | MPL-2.0 |
 | `unzip` | 2026-11-14 | extrair o V | Info-ZIP |
@@ -490,9 +491,29 @@ sudo apt-get purge -y \
   squeak-vm etoys \
   libreoffice-core libreoffice-calc libreoffice-script-provider-python \
   rustc cargo rustfmt rust-clippy golang-go \
-  linux-tools-common linux-tools-generic \n  verilator iverilog ghdl ghdl-mcode ghdl-common \n  guile-3.0 guile-3.0-libs mit-scheme chezscheme
+  linux-tools-common linux-tools-generic \
+  verilator iverilog ghdl ghdl-mcode ghdl-common \
+  guile-3.0 guile-3.0-libs mit-scheme chezscheme \
+  gforth gforth-common gforth-lib
 sudo apt-get autoremove --purge -y
 ```
+
+> **Este bloco esteve QUEBRADO, e o defeito é exatamente do tipo que ele
+> deveria evitar.** As três últimas linhas terminavam com `
+` — **dois
+> caracteres literais**, barra invertida e a letra `n` — em vez de uma quebra
+> de linha. Em bash, `
+` fora de aspas é só `n`, então o comando pedia a
+> remoção de um pacote chamado `n`; o `apt-get` aborta num pacote
+> desconhecido e **não remove nada**.
+>
+> O comando parecia certo na renderização do Markdown e teria falhado inteiro
+> na hora de usar — que é o único momento em que alguém o executa. Achado em
+> 2026-12-03, ao acrescentar o `gforth`.
+>
+> A lição é a mesma do resto do portfólio: **um comando que nunca foi
+> executado não é um comando verificado**, é um rascunho com aparência de
+> comando.
 
 **Não** estão na lista, de propósito: `build-essential`, `cmake`,
 `python3-pip`, `python3-venv` e `unzip` — são ferramentas de uso geral que
