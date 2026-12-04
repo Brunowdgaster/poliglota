@@ -82,6 +82,7 @@ do log do apt (`/var/log/apt/history.log`), não de memória.
 | `default-jdk` (OpenJDK **25.0.5.1**) | 2026-12-03 | o núcleo do p08 — **288 MB medidos**. Abriu o projeto que estava em zero; compila com `-Xlint:all -Werror`, porque aviso em núcleo de dados é defeito que ainda não aconteceu | GPL-2.0 com Classpath Exception |
 | `kotlin` (kotlinc **1.3-SNAPSHOT**) | 2026-12-03 | o porte Kotlin do p08 — **281 MB medidos**. Versão de **2019**, e isso é restrição real: `maxWithOrNull` não existe nela. Está aqui porque é a que o apt dá sem cadastro | Apache-2.0 |
 | `gobjc` + `libgnustep-base-dev` (GCC **15.2.0**, GNUstep **1.31.1**) | 2026-12-04 | o porte Objective-C do p08. Sem Xcode nem Clang da Apple: este é o Objective-C **de 2006** — sem `@[]`, sem blocos, sem `@autoreleasepool` | GPL-3.0 / LGPL-2.1 |
+| `godot3` (**3.6.2**) | 2026-12-04 | o porte GDScript do p07 — **65 MB medidos**. Roda headless com `--no-window`; o ponto de entrada de um script `-s` é `_initialize()` | MIT |
 | `naga-cli` **30.0.2** (via `cargo install`, **não é pacote apt**) | 2026-12-03 | o terceiro SPIR-V do p06 — compilador de referência do WebGPU, o mesmo do Firefox e do `wgpu`. Fica em `~/.cargo/bin`, que **não está no PATH de um bash não-interativo** | MIT/Apache-2.0 |
 | `squeak-vm`, `etoys` | 2026-11-15 | tentativa de Smalltalk que **não funcionou** | MIT |
 | `libreoffice-core`, `libreoffice-calc`, `libreoffice-script-provider-python` | 2026-11-15 | **LibreOffice Basic** do p12 — ver abaixo | MPL-2.0 |
@@ -506,7 +507,8 @@ sudo apt-get purge -y \
   yosys tcl \
   default-jdk \
   kotlin \
-  gobjc libgnustep-base-dev
+  gobjc libgnustep-base-dev \
+  godot3
 sudo apt-get autoremove --purge -y
 ```
 
