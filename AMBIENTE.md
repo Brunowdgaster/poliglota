@@ -78,6 +78,7 @@ do log do apt (`/var/log/apt/history.log`), não de memória.
 | `nodejs`, `npm` | 2026-11-15 | Blockly do p14 — e **o `wat2wasm` vem daqui**, ver abaixo | MIT |
 | `gforth` (+ `gforth-common`, `gforth-lib`) | 2026-12-03 | o décimo porte da VM do p01 — **2,9 MB medidos** | GPL-3.0 |
 | `regina-rexx` (+ `libregina3`) | 2026-12-03 | a quinta implementação do lote do p13 — **1,6 MB medidos**. Escolhido pelo decimal de precisão arbitrária nativo, e porque o padrão de **9 dígitos** é menor que os 12 do saldo | LGPL-2.1 |
+| `naga-cli` **30.0.2** (via `cargo install`, **não é pacote apt**) | 2026-12-03 | o terceiro SPIR-V do p06 — compilador de referência do WebGPU, o mesmo do Firefox e do `wgpu`. Fica em `~/.cargo/bin`, que **não está no PATH de um bash não-interativo** | MIT/Apache-2.0 |
 | `squeak-vm`, `etoys` | 2026-11-15 | tentativa de Smalltalk que **não funcionou** | MIT |
 | `libreoffice-core`, `libreoffice-calc`, `libreoffice-script-provider-python` | 2026-11-15 | **LibreOffice Basic** do p12 — ver abaixo | MPL-2.0 |
 | `unzip` | 2026-11-14 | extrair o V | Info-ZIP |
@@ -155,6 +156,7 @@ Estes não têm pacote no Ubuntu 26.04, e foram baixados dos projetos oficiais.
 | **scala-cli** | `/usr/local/bin/scala-cli` | parte dos 358 MB | o gerador de carga do p03 | Apache-2.0 |
 | **Nix store** | `/nix` | **8,0 GB** | o flake do p12 | LGPL-2.1 |
 | **Pharo 11** | `~/pharo` | 310 MB | **Smalltalk** do p14 | MIT |
+| **naga-cli 30.0.2** | `~/.cargo/bin/naga` | **6,1 MB** o binário; `~/.cargo` inteiro são **65 MB** com o registro e o cache do build | **WGSL** do p06 | MIT/Apache-2.0 |
 
 ### Mojo: pelo `pixi`, e SEM conta — o que mudou desde os tutoriais
 
@@ -499,6 +501,19 @@ sudo apt-get purge -y \
   regina-rexx libregina3
 sudo apt-get autoremove --purge -y
 ```
+
+E o que **não** sai por aí, porque não veio do apt:
+
+```bash
+# Instalado com `cargo install`, mora em ~/.cargo/bin e o apt não sabe dele.
+cargo uninstall naga-cli
+```
+
+> Esta linha existe porque o bloco de `apt-get` acima removeria tudo o que
+> esta página lista **menos** o `naga` — e um inventário que esquece o que
+> ele mesmo instalou tem o defeito que inventário nenhum pode ter. Os outros
+> itens fora do apt estão na tabela "Instalados fora do apt", com o caminho
+> de cada um para remoção manual.
 
 > **Este bloco esteve QUEBRADO, e o defeito é exatamente do tipo que ele
 > deveria evitar.** As três últimas linhas terminavam com `

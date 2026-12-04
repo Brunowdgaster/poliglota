@@ -60,13 +60,13 @@ profundidade é descoberto na primeira pergunta técnica.
 
 ## 2. Onde está, medido em 2026-11-16
 
-**84 linguagens distintas, de uma meta declarada de 100.** O número vem da
+**85 linguagens distintas, de uma meta declarada de 100.** O número vem da
 ferramenta, não da mão:
 
     lua5.4 lua/cobertura.lua lua/registro.lua --roadmap ../poliglota/ROADMAP.md
 
-Rodada em `p12-toolbelt/`. A soma por projeto dá **92**; as distintas são
-**84**, e a diferença são **seis sobreposições**: C (P01, P06 e P09),
+Rodada em `p12-toolbelt/`. A soma por projeto dá **93**; as distintas são
+**85**, e a diferença são **seis sobreposições**: C (P01, P06 e P09),
 GraphQL (P04 e P10), Python (P05 e P10), Rust (P01 e P03), SQL (P05, P10 e
 P13) e Scala (P03 e P05).
 
@@ -111,7 +111,7 @@ porque **Rust é a única sobreposição** (P01 e P03), e a ferramenta desconta.
 | **100** | `meta` em `registro.lua` | a meta de linguagens de fato — é contra esta que se mede |
 | ~130 | prosa original do ROADMAP | número de divulgação, nunca foi contado. **Não use** |
 
-**84 de 100 — 84 %. Faltam 16.**
+**85 de 100 — 85 %. Faltam 15.**
 
 ### As 76, com a evidência ao lado
 
@@ -201,6 +201,7 @@ porque **Rust é a única sobreposição** (P01 e P03), e a ferramenta desconta.
 | 82 | WebAssembly | P01 | `ports/wasm/fvm.wat`: 557 linhas de WAT à mão, **10/10**. Não existe `switch`: a ordem dos opcodes vive no **aninhamento** de 24 blocos |
 | 83 | Forth | P01 | `ports/forth/fvm.fs`: **11/11**. `EXECUTE` sobre token é *computed goto* **no padrão** — e uma sonda achou que `-7 2 /` dá **-4** no gforth e **-3** em C |
 | 84 | REXX | P13 | `rexx/juros.rexx`: **idêntico ao COBOL byte a byte**. `FORMAT` arredonda meio para LONGE de zero **por padrão** — igual ao `ROUNDED` do COBOL, onde o C# precisa de `MidpointRounding` explícito. O `numeric digits 25` é provado **por mutação** |
+| 85 | WGSL | P06 | `wgsl/kernel.wgsl`: o terceiro SPIR-V, pelo `naga`. Trouxe um **quarto contrato** para `sin` — erro **absoluto** ≤ 2⁻¹¹ e **só em [−π, π]**, contra os relativos e sem intervalo do OpenCL e do CUDA. E quitou uma promessa que o `KERNEL.md` fazia **desde o primeiro commit** sem arquivo nenhum |
 
 ### A convenção de contagem mudou — e por quê
 
