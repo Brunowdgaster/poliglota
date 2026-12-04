@@ -60,13 +60,13 @@ profundidade é descoberto na primeira pergunta técnica.
 
 ## 2. Onde está, medido em 2026-11-16
 
-**87 linguagens distintas, de uma meta declarada de 100.** O número vem da
+**88 linguagens distintas, de uma meta declarada de 100.** O número vem da
 ferramenta, não da mão:
 
     lua5.4 lua/cobertura.lua lua/registro.lua --roadmap ../poliglota/ROADMAP.md
 
-Rodada em `p12-toolbelt/`. A soma por projeto dá **96**; as distintas são
-**87**, e a diferença são **sete sobreposições**: C (P01, P06 e P09),
+Rodada em `p12-toolbelt/`. A soma por projeto dá **97**; as distintas são
+**88**, e a diferença são **sete sobreposições**: C (P01, P06 e P09),
 GraphQL (P04 e P10), Python (P05 e P10), Rust (P01 e P03), SQL (P05, P10 e
 P13), Scala (P03 e P05) e **Tcl (P09 e P12)**.
 
@@ -122,7 +122,7 @@ porque **Rust é a única sobreposição** (P01 e P03), e a ferramenta desconta.
 | **100** | `meta` em `registro.lua` | a meta de linguagens de fato — é contra esta que se mede |
 | ~130 | prosa original do ROADMAP | número de divulgação, nunca foi contado. **Não use** |
 
-**87 de 100 — 87 %. Faltam 13.**
+**88 de 100 — 88 %. Faltam 12.**
 
 ### As 76, com a evidência ao lado
 
@@ -446,6 +446,7 @@ que possa dizer "ok" sem ter verificado.
 | 11 | `pascal/juros.pas` (P13) | **dois defeitos se cancelaram, e o teste passou.** O modo `--double` existe para DIVERGIR do COBOL, e ele concordava. A causa: o FPC avalia `Integer / <literal real>` em precisão **simples** — erro relativo de `4,7e-08`, cinco ordens pior que `Double` — e isso empurrou o valor para o outro lado do meio centavo. Achado por uma sonda (`pascal/sonda_precisao.pas`) escrita só para medir por que o teste passava |
 | 86 | Java | P08 | `java/Sincroniza.java`: **abriu o P08, que estava em zero**. O núcleo de sincronização offline — o papel que o plano dá a Java, o *módulo legado*. Derivar o esperado do spec **à mão** achou dois defeitos; e uma promessa minha de testar **associatividade** caiu por não ser bem-tipada |
 | 87 | Kotlin | P08 | `kotlin/Sincroniza.kt`: o **mesmo núcleo**, saída idêntica ao Java byte a byte. Sondar as duas antes de escrever achou uma divergência real — o `trim()` do Java remove todo byte `≤ 0x20`, o do Kotlin não. Corrigido em **três lugares**, nenhum deles um comentário. A primeira prova dessa divergência **não provava nada**: o `sed` renomeou a própria função auxiliar |
+| 88 | Objective-C | P08 | `objc/sincroniza.m`: o par do Java, o **iOS legado** — idêntico byte a byte. Sem Xcode nem Clang: GCC + GNUstep, e a diferença para o Objective-C de hoje não é de versão, é **de era** — o GCC tem as adições de **2006** e nunca os literais `@[]`/`@{}` nem os blocos, que vieram do **Clang em 2012**. Matriz medida recurso a recurso antes de escrever |
 
 A décima primeira é de uma espécie nova e pior: as dez anteriores eram
 instrumentos que diziam "ok" sem verificar. Esta é um **programa errado por
