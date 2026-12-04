@@ -60,13 +60,13 @@ profundidade é descoberto na primeira pergunta técnica.
 
 ## 2. Onde está, medido em 2026-11-16
 
-**85 linguagens distintas, de uma meta declarada de 100.** O número vem da
+**86 linguagens distintas, de uma meta declarada de 100.** O número vem da
 ferramenta, não da mão:
 
     lua5.4 lua/cobertura.lua lua/registro.lua --roadmap ../poliglota/ROADMAP.md
 
-Rodada em `p12-toolbelt/`. A soma por projeto dá **94**; as distintas são
-**85**, e a diferença são **sete sobreposições**: C (P01, P06 e P09),
+Rodada em `p12-toolbelt/`. A soma por projeto dá **95**; as distintas são
+**86**, e a diferença são **sete sobreposições**: C (P01, P06 e P09),
 GraphQL (P04 e P10), Python (P05 e P10), Rust (P01 e P03), SQL (P05, P10 e
 P13), Scala (P03 e P05) e **Tcl (P09 e P12)**.
 
@@ -122,7 +122,7 @@ porque **Rust é a única sobreposição** (P01 e P03), e a ferramenta desconta.
 | **100** | `meta` em `registro.lua` | a meta de linguagens de fato — é contra esta que se mede |
 | ~130 | prosa original do ROADMAP | número de divulgação, nunca foi contado. **Não use** |
 
-**85 de 100 — 85 %. Faltam 15.**
+**86 de 100 — 86 %. Faltam 14.**
 
 ### As 76, com a evidência ao lado
 
@@ -444,6 +444,7 @@ que possa dizer "ok" sem ter verificado.
 | 9 | `perl/lint_medicoes.pl` (P12) | três falsos negativos **no próprio lint**: o contexto do parágrafo atravessava o cabeçalho da seção seguinte (um título com a palavra "dispersão" silenciava o achado); faltava `use utf8`, então `/µs/` eram **dois bytes** contra **um caractere** na entrada; e a saída saía em mojibake. Achados por **testar as duas direções**, não por leitura |
 | 10 | `registro.lua` (P12) | o comentário dizia que o C# "já conta em outro projeto" e ele só existe no P13: a ferramenta que existe para a conta **publicou 45 em vez de 46** desde que o P13 entrou no registro. Achado pela auditoria deste arquivo em 2026-11-16 |
 | 11 | `pascal/juros.pas` (P13) | **dois defeitos se cancelaram, e o teste passou.** O modo `--double` existe para DIVERGIR do COBOL, e ele concordava. A causa: o FPC avalia `Integer / <literal real>` em precisão **simples** — erro relativo de `4,7e-08`, cinco ordens pior que `Double` — e isso empurrou o valor para o outro lado do meio centavo. Achado por uma sonda (`pascal/sonda_precisao.pas`) escrita só para medir por que o teste passava |
+| 86 | Java | P08 | `java/Sincroniza.java`: **abriu o P08, que estava em zero**. O núcleo de sincronização offline — o papel que o plano dá a Java, o *módulo legado*. Derivar o esperado do spec **à mão** achou dois defeitos; e uma promessa minha de testar **associatividade** caiu por não ser bem-tipada |
 
 A décima primeira é de uma espécie nova e pior: as dez anteriores eram
 instrumentos que diziam "ok" sem verificar. Esta é um **programa errado por
