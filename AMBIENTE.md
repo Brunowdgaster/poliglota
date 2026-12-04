@@ -80,6 +80,7 @@ do log do apt (`/var/log/apt/history.log`), não de memória.
 | `regina-rexx` (+ `libregina3`) | 2026-12-03 | a quinta implementação do lote do p13 — **1,6 MB medidos**. Escolhido pelo decimal de precisão arbitrária nativo, e porque o padrão de **9 dígitos** é menor que os 12 do saldo | LGPL-2.1 |
 | `yosys` + `tcl` | 2026-12-03 | o nível **formal** do p09 — **29,2 MB medidos**. O Yosys monta o *miter* e chama o SAT; o Tcl dirige o fluxo, que é o que Tcl faz em Vivado, Quartus e OpenROAD. `tcl` entra explícito ainda que o yosys o puxe: depender de dependência transitiva é como o projeto quebra quando o empacotador muda de ideia | ISC / BSD |
 | `default-jdk` (OpenJDK **25.0.5.1**) | 2026-12-03 | o núcleo do p08 — **288 MB medidos**. Abriu o projeto que estava em zero; compila com `-Xlint:all -Werror`, porque aviso em núcleo de dados é defeito que ainda não aconteceu | GPL-2.0 com Classpath Exception |
+| `kotlin` (kotlinc **1.3-SNAPSHOT**) | 2026-12-03 | o porte Kotlin do p08 — **281 MB medidos**. Versão de **2019**, e isso é restrição real: `maxWithOrNull` não existe nela. Está aqui porque é a que o apt dá sem cadastro | Apache-2.0 |
 | `naga-cli` **30.0.2** (via `cargo install`, **não é pacote apt**) | 2026-12-03 | o terceiro SPIR-V do p06 — compilador de referência do WebGPU, o mesmo do Firefox e do `wgpu`. Fica em `~/.cargo/bin`, que **não está no PATH de um bash não-interativo** | MIT/Apache-2.0 |
 | `squeak-vm`, `etoys` | 2026-11-15 | tentativa de Smalltalk que **não funcionou** | MIT |
 | `libreoffice-core`, `libreoffice-calc`, `libreoffice-script-provider-python` | 2026-11-15 | **LibreOffice Basic** do p12 — ver abaixo | MPL-2.0 |
@@ -502,7 +503,8 @@ sudo apt-get purge -y \
   gforth gforth-common gforth-lib \
   regina-rexx libregina3 \
   yosys tcl \
-  default-jdk
+  default-jdk \
+  kotlin
 sudo apt-get autoremove --purge -y
 ```
 
