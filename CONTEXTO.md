@@ -65,10 +65,10 @@ ferramenta, não da mão:
 
     lua5.4 lua/cobertura.lua lua/registro.lua --roadmap ../poliglota/ROADMAP.md
 
-Rodada em `p12-toolbelt/`. A soma por projeto dá **93**; as distintas são
-**85**, e a diferença são **seis sobreposições**: C (P01, P06 e P09),
+Rodada em `p12-toolbelt/`. A soma por projeto dá **94**; as distintas são
+**85**, e a diferença são **sete sobreposições**: C (P01, P06 e P09),
 GraphQL (P04 e P10), Python (P05 e P10), Rust (P01 e P03), SQL (P05, P10 e
-P13) e Scala (P03 e P05).
+P13), Scala (P03 e P05) e **Tcl (P09 e P12)**.
 
 > Estes três números — 92, 84 e seis — estiveram **errados os três ao mesmo
 > tempo**: o texto dizia "a soma por projeto dá 83; as distintas são 76, e a
@@ -76,6 +76,17 @@ P13) e Scala (P03 e P05).
 > projetos. O parágrafo diz, duas linhas acima, que *"o número vem da
 > ferramenta, não da mão"* — e eram números de mão, copiados numa rodada
 > antiga e nunca mais conferidos.
+>
+> **E aconteceu de novo em 2026-12-03, comigo.** Ao acrescentar o
+> `tcl/equivalencia.tcl` ao P09 eu escrevi aqui "86 linguagens distintas", na
+> conta de que Tcl era nova. Não era: ela já estava na **linha 32**, pelo
+> `dirige_repl.exp` do P12. O `cobertura.lua` desduplicou e devolveu **85**,
+> com a sobreposição `Tcl (P09, P12)` que eu não tinha visto.
+>
+> O trabalho no P09 é real — ele subiu aquele projeto de simulação para prova
+> formal. Mas **não avançou a contagem de linguagens**, e dizer que avançou
+> seria inflar o número exatamente como os três projetos que omitiam a
+> repetida. A ferramenta pegou; a mão não teria.
 >
 > É o mesmo defeito que o portfólio persegue em outros lugares: **um rótulo
 > que nada verifica apodrece**. Corrigido em 2026-12-03 rodando o
@@ -148,7 +159,7 @@ porque **Rust é a única sobreposição** (P01 e P03), e a ferramenta desconta.
 | 29 | AWK | P12 | `estatistica.awk`: faixa, dispersão e a regra de decisão |
 | 30 | Lua | P12 | `cobertura.lua`: esta própria contagem |
 | 31 | Raku | P12 | `gramatica_fasm.raku`: **9/9 byte a byte** contra o desmontador em C |
-| 32 | Tcl | P12 | `dirige_repl.exp`: 12 interações em dois REPLs, com Expect |
+| 32 | Tcl | P12 **e P09** | `dirige_repl.exp`: 12 interações em dois REPLs, com Expect. E `p09-silicon/tcl/equivalencia.tcl`: dirigindo o Yosys, subiu aquele projeto de equivalência por **simulação** para **prova formal** por miter + SAT (2⁶⁸ entradas). Achado: **onze dos doze** passes testados do Yosys somem no modo Tcl, ofuscados por built-ins — só `write` escapa |
 | 33 | Nix | P12 | `flake.nix`: 4 devShells; achou um bug que só um 2º ambiente acha |
 | 34 | Groovy | P12 | `relatorio.groovy`: saída dos verificadores em JUnit XML |
 | 35 | PowerShell | P12 | `Audita-Repos.ps1`, com par em Bash: as duas concordam |

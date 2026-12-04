@@ -78,6 +78,7 @@ do log do apt (`/var/log/apt/history.log`), não de memória.
 | `nodejs`, `npm` | 2026-11-15 | Blockly do p14 — e **o `wat2wasm` vem daqui**, ver abaixo | MIT |
 | `gforth` (+ `gforth-common`, `gforth-lib`) | 2026-12-03 | o décimo porte da VM do p01 — **2,9 MB medidos** | GPL-3.0 |
 | `regina-rexx` (+ `libregina3`) | 2026-12-03 | a quinta implementação do lote do p13 — **1,6 MB medidos**. Escolhido pelo decimal de precisão arbitrária nativo, e porque o padrão de **9 dígitos** é menor que os 12 do saldo | LGPL-2.1 |
+| `yosys` + `tcl` | 2026-12-03 | o nível **formal** do p09 — **29,2 MB medidos**. O Yosys monta o *miter* e chama o SAT; o Tcl dirige o fluxo, que é o que Tcl faz em Vivado, Quartus e OpenROAD. `tcl` entra explícito ainda que o yosys o puxe: depender de dependência transitiva é como o projeto quebra quando o empacotador muda de ideia | ISC / BSD |
 | `naga-cli` **30.0.2** (via `cargo install`, **não é pacote apt**) | 2026-12-03 | o terceiro SPIR-V do p06 — compilador de referência do WebGPU, o mesmo do Firefox e do `wgpu`. Fica em `~/.cargo/bin`, que **não está no PATH de um bash não-interativo** | MIT/Apache-2.0 |
 | `squeak-vm`, `etoys` | 2026-11-15 | tentativa de Smalltalk que **não funcionou** | MIT |
 | `libreoffice-core`, `libreoffice-calc`, `libreoffice-script-provider-python` | 2026-11-15 | **LibreOffice Basic** do p12 — ver abaixo | MPL-2.0 |
@@ -498,7 +499,8 @@ sudo apt-get purge -y \
   verilator iverilog ghdl ghdl-mcode ghdl-common \
   guile-3.0 guile-3.0-libs mit-scheme chezscheme \
   gforth gforth-common gforth-lib \
-  regina-rexx libregina3
+  regina-rexx libregina3 \
+  yosys tcl
 sudo apt-get autoremove --purge -y
 ```
 
