@@ -591,6 +591,10 @@ Dois achados que vieram de números implausíveis, não de hipóteses:
 > É exatamente o caso de uso da ferramenta: número publicado sem dispersão ao
 > lado é número que ninguém revisita.
 
+> **Erro de atribuição, 2026-12-04 (P08/CI).** O `apt-get install kotlin` travou 20+ min e estourou o teto. Eu medi que o pacote puxa **1691 pacotes** na cadeia recursiva, escrevi que *essa* era a causa, e pus a explicação no `ci.yml` e na mensagem do commit. O log do caminho frio refutou: com `DEBIAN_FRONTEND=noninteractive`, a mesma instalação — mesma cadeia de 1691 pacotes — termina em **~2 min**. A causa era um prompt do debconf bloqueando, e o `-qq` escondia a saída que mostraria isso.
+>
+> Medir uma coisa verdadeira não torna verdadeira a causa pendurada nela. O número estava certo; a inferência, não. A correção ficou **escrita no `ci.yml`** em vez de apagada: um comentário que explica a solução pela razão errada é pior que nenhum, porque o próximo leitor acredita nele.
+
 **Auditoria completa das medições** em `p03-otp-mesh/docs/AUDITORIA.md`: toda
 afirmação numérica do README revisada, **7 corrigidas**. Parte das medições de
 sessões anteriores rodou com carga de fundo na máquina (jogo e navegador no
