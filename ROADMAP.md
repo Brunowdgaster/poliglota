@@ -173,9 +173,9 @@ p14-first-code/
 
 **O que é:** um sistema bancário batch em COBOL, com arquivos de tamanho fixo, sendo migrado incrementalmente para .NET/C# com equivalência de regra de negócio provada por testes.
 
-**Linguagens:** COBOL (GnuCOBOL), Delphi/Object Pascal, Visual Basic .NET, C#, PL/I, RPG, ABAP, Apex, SQL
+**Linguagens:** COBOL (GnuCOBOL), Delphi/Object Pascal, Visual Basic .NET, C#, REXX, PL/I, RPG, ABAP, Apex, SQL
 
-**Por que cada uma entra:** COBOL ainda roda a maior parte do dinheiro do mundo e quase nenhum júnior toca nele — vantagem competitiva pura; Delphi é o cliente desktop legado; VB.NET é a primeira etapa de migração; C# é o destino; PL/I, RPG, ABAP e Apex entram como **módulos equivalentes documentados** (cada um com 1 regra de negócio traduzida) e ensaio sobre o ecossistema de cada um (mainframe, IBM i, SAP, Salesforce).
+**Por que cada uma entra:** COBOL ainda roda a maior parte do dinheiro do mundo e quase nenhum júnior toca nele — vantagem competitiva pura; Delphi é o cliente desktop legado; VB.NET é a primeira etapa de migração; C# é o destino; REXX é a linguagem de script do mainframe — o que orquestra o JCL e faz o relatório rápido, e a única da lista com aritmética decimal de precisão arbitrária **nativa**; PL/I, RPG, ABAP e Apex entram como **módulos equivalentes documentados** (cada um com 1 regra de negócio traduzida) e ensaio sobre o ecossistema de cada um (mainframe, IBM i, SAP, Salesforce).
 
 **Entregável que impressiona:** suíte de testes que roda a regra no COBOL e no C# e compara a saída byte a byte. É exatamente o que bancos pagam caro para alguém saber fazer.
 

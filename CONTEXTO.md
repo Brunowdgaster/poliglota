@@ -60,14 +60,26 @@ profundidade é descoberto na primeira pergunta técnica.
 
 ## 2. Onde está, medido em 2026-11-16
 
-**83 linguagens distintas, de uma meta declarada de 100.** O número vem da
+**84 linguagens distintas, de uma meta declarada de 100.** O número vem da
 ferramenta, não da mão:
 
     lua5.4 lua/cobertura.lua lua/registro.lua --roadmap ../poliglota/ROADMAP.md
 
-Rodada em `p12-toolbelt/`. A soma por projeto dá **83**; as distintas são 76, e a diferença são **cinco
-sobreposições**: GraphQL (P04 e P10), Python (P05 e P10), Rust (P01 e P03),
-SQL (P05, P10 e P13) e Scala (P03 e P05).
+Rodada em `p12-toolbelt/`. A soma por projeto dá **92**; as distintas são
+**84**, e a diferença são **seis sobreposições**: C (P01, P06 e P09),
+GraphQL (P04 e P10), Python (P05 e P10), Rust (P01 e P03), SQL (P05, P10 e
+P13) e Scala (P03 e P05).
+
+> Estes três números — 92, 84 e seis — estiveram **errados os três ao mesmo
+> tempo**: o texto dizia "a soma por projeto dá 83; as distintas são 76, e a
+> diferença são **cinco** sobreposições", e omitia o C, que está em três
+> projetos. O parágrafo diz, duas linhas acima, que *"o número vem da
+> ferramenta, não da mão"* — e eram números de mão, copiados numa rodada
+> antiga e nunca mais conferidos.
+>
+> É o mesmo defeito que o portfólio persegue em outros lugares: **um rótulo
+> que nada verifica apodrece**. Corrigido em 2026-12-03 rodando o
+> `cobertura.lua` e transcrevendo a saída dele.
 
 > Esse número era **1** até 2026-11-17, e estava errado por um motivo que vale
 > guardar: três projetos **omitiam** a linguagem repetida do próprio registro
@@ -99,7 +111,7 @@ porque **Rust é a única sobreposição** (P01 e P03), e a ferramenta desconta.
 | **100** | `meta` em `registro.lua` | a meta de linguagens de fato — é contra esta que se mede |
 | ~130 | prosa original do ROADMAP | número de divulgação, nunca foi contado. **Não use** |
 
-**83 de 100 — 83 %. Faltam 17.**
+**84 de 100 — 84 %. Faltam 16.**
 
 ### As 76, com a evidência ao lado
 
@@ -188,6 +200,7 @@ porque **Rust é a única sobreposição** (P01 e P03), e a ferramenta desconta.
 | 81 | Coq | P02 | `proofs/coq/Ocorrencia.v`: **prova** que o teste de ocorrência é necessidade lógica — `Print Assumptions` sem nenhum axioma |
 | 82 | WebAssembly | P01 | `ports/wasm/fvm.wat`: 557 linhas de WAT à mão, **10/10**. Não existe `switch`: a ordem dos opcodes vive no **aninhamento** de 24 blocos |
 | 83 | Forth | P01 | `ports/forth/fvm.fs`: **11/11**. `EXECUTE` sobre token é *computed goto* **no padrão** — e uma sonda achou que `-7 2 /` dá **-4** no gforth e **-3** em C |
+| 84 | REXX | P13 | `rexx/juros.rexx`: **idêntico ao COBOL byte a byte**. `FORMAT` arredonda meio para LONGE de zero **por padrão** — igual ao `ROUNDED` do COBOL, onde o C# precisa de `MidpointRounding` explícito. O `numeric digits 25` é provado **por mutação** |
 
 ### A convenção de contagem mudou — e por quê
 

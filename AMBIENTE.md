@@ -77,6 +77,7 @@ do log do apt (`/var/log/apt/history.log`), não de memória.
 | `xvfb` | 2026-11-15 | **necessário** para o Logo — ver abaixo | MIT |
 | `nodejs`, `npm` | 2026-11-15 | Blockly do p14 — e **o `wat2wasm` vem daqui**, ver abaixo | MIT |
 | `gforth` (+ `gforth-common`, `gforth-lib`) | 2026-12-03 | o décimo porte da VM do p01 — **2,9 MB medidos** | GPL-3.0 |
+| `regina-rexx` (+ `libregina3`) | 2026-12-03 | a quinta implementação do lote do p13 — **1,6 MB medidos**. Escolhido pelo decimal de precisão arbitrária nativo, e porque o padrão de **9 dígitos** é menor que os 12 do saldo | LGPL-2.1 |
 | `squeak-vm`, `etoys` | 2026-11-15 | tentativa de Smalltalk que **não funcionou** | MIT |
 | `libreoffice-core`, `libreoffice-calc`, `libreoffice-script-provider-python` | 2026-11-15 | **LibreOffice Basic** do p12 — ver abaixo | MPL-2.0 |
 | `unzip` | 2026-11-14 | extrair o V | Info-ZIP |
@@ -494,7 +495,8 @@ sudo apt-get purge -y \
   linux-tools-common linux-tools-generic \
   verilator iverilog ghdl ghdl-mcode ghdl-common \
   guile-3.0 guile-3.0-libs mit-scheme chezscheme \
-  gforth gforth-common gforth-lib
+  gforth gforth-common gforth-lib \
+  regina-rexx libregina3
 sudo apt-get autoremove --purge -y
 ```
 
