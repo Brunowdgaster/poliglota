@@ -60,13 +60,13 @@ profundidade é descoberto na primeira pergunta técnica.
 
 ## 2. Onde está, medido em 2026-11-16
 
-**94 linguagens distintas, de uma meta declarada de 100.** O número vem da
+**95 linguagens distintas, de uma meta declarada de 100.** O número vem da
 ferramenta, não da mão:
 
     lua5.4 lua/cobertura.lua lua/registro.lua --roadmap ../poliglota/ROADMAP.md
 
-Rodada em `p12-toolbelt/`. A soma por projeto dá **107**; as distintas são
-**94**, e a diferença são **oito sobreposições**: C (P01, P06 e P09),
+Rodada em `p12-toolbelt/`. A soma por projeto dá **108**; as distintas são
+**95**, e a diferença são **oito sobreposições**: C (P01, P06 e P09),
 GraphQL (P04 e P10), Python (P05 e P10), Rust (P01 e P03), SQL (P05, P10 e
 P13), Scala (P03 e P05) e **Tcl (P09 e P12)**.
 
@@ -122,7 +122,7 @@ porque **Rust é a única sobreposição** (P01 e P03), e a ferramenta desconta.
 | **100** | `meta` em `registro.lua` | a meta de linguagens de fato — é contra esta que se mede |
 | ~130 | prosa original do ROADMAP | número de divulgação, nunca foi contado. **Não use** |
 
-**94 de 100 — 94 %. Faltam 6.**
+**95 de 100 — 95 %. Faltam 5.**
 
 ### As 76, com a evidência ao lado
 
@@ -456,15 +456,22 @@ que possa dizer "ok" sem ter verificado.
 | 95 | Clojure | P02 | `ports/clojure/forge_check.clj`: **oitavo porte**, 23/23 byte a byte na primeira execução. Único runtime **sem TCO**: aguenta **960** expressões encadeadas e estoura em **1024**, contra 20 000 da referência. O **mais curto** dos Lisps (349 linhas) porque **não declara nada**. **Não conta como distinta: já estava no P03** |
 | 96 | **Makefile** | P09 | `Makefile` + `tools/mede_incremental.sh`: o **build como grafo**, não como sequência. O corpus **depende** do gerador, e essa relação existia só na **ordem de duas linhas** do `verifica.sh` — se quebrasse, o sintoma seria conferir a nova referência contra o corpus **antigo**, e passar. Três propriedades medidas com `make -n` (que imprime o plano sem executar), e as três falsificáveis por `make mutantes`. **Achado:** `CC ?= gcc` é **no-op**, porque o `make` predefine `CC = cc` |
 | 97 | **Emacs Lisp** | P02 | `ports/elisp/forge-check.el`: **nono porte**, 23/23 byte a byte. Quinto Lisp, e só entrou por responder o que nenhum outro responde: o limite de recursão é um **número baixo** (`max-lisp-eval-depth` = 1600 → aguenta **208** encadeados, estoura em **224**; folga de **26×**, a mais apertada de todos) e o estouro é **capturável**; e `defvar` tem **escopo dinâmico** mesmo com `lexical-binding: t` — um `let` numa função muda o que **outra lê**. **Achado:** `[[:space:]]` **não casa com nova linha**, porque é definida pela tabela de sintaxe do buffer e não pelo POSIX |
+| 98 | **PARI/GP** | P11 | `gp/exato.gp`: a **terceira voz**. O projeto comparava Solidity com Vyper na mesma EVM — forte, e **concordância**: as duas emitem as **mesmas instruções** `SDIV`/`SMOD`, então um erro de entendimento sobre negativos apareceria idêntico nas duas. Agora os 14 casos são conferidos contra inteiros **exatos e ilimitados**. **Achado:** a ferramenta trazida como verdade exata **discorda da EVM por padrão** — `-7 ÷ 2` dá **−4** (piso) contra **−3**, e `-7 mod 2` dá **1** contra **−1**. Os dois operadores óbvios erram, e erram exatamente nos casos negativos: uma referência assim seria **pior que nenhuma**, porque carregaria autoridade |
+
+> **O parágrafo que explica a corrupção por `\r` estava corrompido por `\r`.** O bloco acima, sobre o `\r\r\n` neste arquivo, continha **5 caracteres de controle reais** onde devia haver o texto `\r` — nas linhas que diziam "remover todo `\r`" e "trocou `\r\r\n` por...".
+>
+> A causa é a de sempre, e é a **quarta vez nesta sessão**: `\\` dentro de um *heredoc* citado chega ao Python como um `\` só, e aí `'\r'` deixa de ser texto e passa a ser um CR. Minha própria nota de memória descreve isso e manda usar `chr(92)`.
+>
+> Aqui o diagnóstico inicial também estava errado: eu vi `\r` no arquivo e presumi fim de linha. Eram **5**, não um por linha — a contagem é que separou as duas hipóteses.
 
 > **O arquivo que você lê depois de um `/clear` estava corrompido no git.**
-> Este `CONTEXTO.md` tinha `
+> Este `CONTEXTO.md` tinha `\r\r
 ` no fim de **cada linha** — não só na
 > cópia de trabalho: no repositório. É a mesma classe de defeito que já atingiu
 > um `verifica.sh` neste portfólio, e reapareceu no documento central.
 >
-> A correção segura é **remover todo ``**, e não substituir pares: a
-> tentativa anterior trocou `
+> A correção segura é **remover todo `\r`**, e não substituir pares: a
+> tentativa anterior trocou `\r\r
 ` por `
 
 `, o que **duplicou cada
