@@ -30,7 +30,7 @@ jobs:
         run: |
           set -euo pipefail
           sudo apt-get update -qq
-          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq lua5.4
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install --no-install-recommends -y -qq lua5.4 < /dev/null
           perl -e 'print "perl $]\n"'
           lua5.4 -e 'print(_VERSION)'
 
