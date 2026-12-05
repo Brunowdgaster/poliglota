@@ -65,8 +65,8 @@ ferramenta, não da mão:
 
     lua5.4 lua/cobertura.lua lua/registro.lua --roadmap ../poliglota/ROADMAP.md
 
-Rodada em `p12-toolbelt/`. A soma por projeto dá **113**; as distintas são
-**100**, e a diferença são **oito sobreposições**: C (P01, P06 e P09),
+Rodada em `p12-toolbelt/`. A soma por projeto dá **114**; as distintas são
+**101**, e a diferença são **oito sobreposições**: C (P01, P06 e P09),
 GraphQL (P04 e P10), Python (P05 e P10), Rust (P01 e P03), SQL (P05, P10 e
 P13), Scala (P03 e P05) e **Tcl (P09 e P12)**.
 
@@ -122,11 +122,11 @@ porque **Rust é a única sobreposição** (P01 e P03), e a ferramenta desconta.
 | **100** | `meta` em `registro.lua` | a meta de linguagens de fato — é contra esta que se mede |
 | ~130 | prosa original do ROADMAP | número de divulgação, nunca foi contado. **Não use** |
 
-**100 de 100 — 100 %. META ATINGIDA.**
+**101 de 100 — meta atingida e passada em 1.**
 
 > Conferido pelo `p12-toolbelt/lua/cobertura.lua`, que é a fonte de verdade da
 > contagem e desconta as **11 sobreposições**: `meta de 100 linguagens ATINGIDA`.
-> A soma por projeto dá **113**; as distintas, **100**.
+> A soma por projeto dá **114**; as distintas, **101**.
 
 ### As 76, com a evidência ao lado
 
@@ -466,6 +466,7 @@ que possa dizer "ok" sem ter verificado.
 | 101 | **Modula-2** | P14 | `modula2/licoes.mod`: as cinco lições idênticas à referência na **primeira execução**. É a linguagem que Wirth escreveu **depois** do Pascal, na ETH, **para ensinar** — e o projeto já tinha Pascal, então o par é a própria progressão de conceitos do currículo. **Achado principal: uma afirmação minha estava errada.** Eu escrevi que `/` sobre `INTEGER` era erro de tipo, transportando a regra do Pascal; ele **compila sem aviso** e `360 / 7 = 51`, igual ao `DIV` — e isso é **pior** para uma linguagem de ensino que a afirmação falsa, porque o operador que o aluno escreve por instinto trunca em silêncio. Daí `afirmacoes.sh`, que mede cada item num programa mínimo. **Também:** `-7 MOD 2 = -1` **discorda do Algol 68** (que dá `1`) e concorda com o C; e a biblioteca existe em **cinco dialetos paralelos** (`m2pim`/`m2iso`/`m2log`/`m2min`/`m2cor`) com módulos diferentes — a fragmentação histórica da linguagem em nome de diretório |
 | 102 | **Crystal** | P04 | `crystal/view.cr`: o **experimento controlado** do projeto. As outras comparações do P04 trocam sintaxe, biblioteca, runtime e tipos **de uma vez**; o Crystal tem a sintaxe do Ruby quase caractere por caractere, então `view.cr` ao lado de `view.rb` **isola o sistema de tipos** como única variável. Idêntico byte a byte na primeira execução. **Achado:** o `Integer` do Ruby é ilimitado e o `Int32` do Crystal não — `Int32::MAX` em centavos é **R$ 21.474.836,47**, e `as_i` sobre `9e9` do JSON **estoura** enquanto `as_i64` não. A escolha de `Int64` é **provada por um mutante** que a desfaz só nas linhas de **código**, nunca nos comentários — o erro cometido no item do `m4` hoje mesmo. E o Crystal **levanta** em vez de dar a volta: entre promover (Ruby), levantar (Crystal) e dar a volta (C), a única indefensável é a terceira |
 | 103 | **Haxe** | P04 | `haxe/View.hx`: **a centésima.** UMA fonte, DOIS alvos — JavaScript e PHP, que o P04 já tem como implementações **independentes**. Os dois idênticos à referência **e entre si**, na primeira execução. A pergunta que só este arquivo pode fazer: *"escreva uma vez, rode em qualquer lugar" sobrevive a um `cmp`?* **Achado:** o `Int` do Haxe é o inteiro do **alvo** — eu supus 2⁵³ e é **32 bits**, porque `Std.int()` no alvo JS compila para `x | 0`. Com **um centavo** de diferença na entrada, `214748364800` dá **`-2.147.483.648,00`** no JS e `2.147.483.648,00` no PHP: **o sinal inverte**. É exatamente a resposta ao estouro que a seção do Crystal chama de indefensável — dar a volta — feita **calada**, com os dois códigos de saída em 0. **E:** o compilador recusa o **literal** (`Float should be Int`) e aceita o **mesmo valor vindo do JSON**, que é o caminho real; o alvo JS **não tem `Sys`** (seis funções `#if js` para imprimir uma linha); e o alvo PHP exige `mbstring` **sem avisar** |
+| 104 | **Vala** | P01 | `ports/vala/fvm.vala`: o **décimo** porte do núcleo mínimo, **11/11 na primeira execução**. Entrou porque faltava um ponto no espectro de **modelos de memória** que o P01 existe para comparar: **contagem de referência da linguagem**. O porte em C++ já tinha contagem de referência, mas **de biblioteca** — `shared_ptr<Array>` escrito no tipo; aqui não existe ponteiro inteligente nenhum no arquivo, e o modelo de memória inteiro da VM está na palavra `class`. **Medido antes de escrever** (a pilha é um array de `struct`: se a cópia não contasse a referência, viraria ponteiro solto). **E o preço, medido:** a ISA define closure como array comum, então uma que capture a si mesma **é** um ciclo — duas entradas que diferem por **uma instrução** dão **22,2 MB** no Vala contra 3,7 MB (6,0×), e **3,3 MB nos dois casos** no C com mark & sweep. **Duas regras que o compilador não explica:** `base` é palavra reservada (doze erros, nenhum dizendo a causa) e **nome de tipo com menos de 3 caracteres é recusado** (`Enum name 'Op' is too short`). **E a vantagem injusta, dita de próprio punho:** o Vala gera C, então os casos de sinal passam **por construção** |
 
 > **O parágrafo que explica a corrupção por `\r` estava corrompido por `\r`.** O bloco acima, sobre o `\r\r\n` neste arquivo, continha **5 caracteres de controle reais** onde devia haver o texto `\r` — nas linhas que diziam "remover todo `\r`" e "trocou `\r\r\n` por...".
 >

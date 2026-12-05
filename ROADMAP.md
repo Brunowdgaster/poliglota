@@ -47,7 +47,9 @@ p14-first-code/
 **O que é:** uma máquina virtual de pilha (tipo Lua/CPython simplificada) com GC, JIT simples e loop de interpretação otimizado. Implementada 3x para comparação direta.
 <!-- lint-medicao: ignorar — "3x" aqui é CONTAGEM (três vezes), não razão -->
 
-**Linguagens:** C, C++, Rust, Zig, Assembly x86-64, Assembly ARM64, Assembly RISC-V, Nim, Odin, D, V, Ada, Makefile, CMake, Nix
+**Linguagens:** C, C++, Rust, Zig, Assembly x86-64, Assembly ARM64, Assembly RISC-V, Nim, Odin, D, V, Ada, Makefile, CMake, Nix, Vala
+
+> **Vala entrou durante a execução, como a 101ª linguagem do portfólio.** O P01 existe para comparar modelos de memória no mesmo problema, e faltava um ponto do espectro: contagem de referência **da linguagem**, e não de biblioteca como o `shared_ptr` do porte em C++. O porte passou 11/11 na primeira execução, e o `ports/vala/ciclo.sh` **mede o que esse modelo cobra** — 6,0× de memória num ciclo que o mark & sweep do C recicla de graça. O plano subiu um item.
 
 **Por que cada uma entra:** C é a baseline canônica de VMs; C++ mostra RAII/templates no mesmo problema; Rust mostra ownership num GC (o caso difícil); Zig mostra `comptime` e alocadores explícitos; Assembly entra no *dispatch loop* (computed goto vs. jump table em asm puro) com medição; Nim/Odin/D/V/Ada são portes do **núcleo mínimo** (~300 linhas) com ensaio comparativo — e o README diz claramente que são portes, não produção.
 
