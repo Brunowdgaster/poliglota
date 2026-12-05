@@ -141,7 +141,11 @@ p14-first-code/
 
 **O que é:** o mesmo domínio (grafo social + transações) modelado em relacional, grafo e RDF, com a mesma pergunta respondida nas 4 linguagens e benchmark.
 
-**Linguagens:** SQL (ANSI), PL/pgSQL, PL/SQL, T-SQL, Cypher, SPARQL, GraphQL, Python
+**Linguagens:** SQL (ANSI), PL/pgSQL, PL/SQL, T-SQL, Cypher, SPARQL, GraphQL, Python, jq
+
+> **Emenda ao plano, com a razão.** O `jq` não estava aqui. O projeto se propõe a comparar **modelos de dados** — relacional, grafo e RDF — e faltava o quarto, que é o mais comum em produção hoje: o **documento**. Essa é uma lacuna do plano original, não um acréscimo para engordar a contagem.
+>
+> E ele se pagou: o mutante do `jq` que remove o espelhamento da aresta revelou que **a dificuldade nº 1 que o projeto declara nunca era exercida por nenhuma implementação** — a Ana tem o menor id e o esquema declara `CHECK (a < b)`, então toda travessia a partir dela sobe de id por restrição.
 
 **Por que cada uma entra:** mostra que você entende *modelos de dados*, não só dialetos — quando o JOIN recursivo perde para o Cypher, e o que o SPARQL faz que nenhum dos dois faz (inferência ontológica). Os três dialetos procedurais aparecem na mesma stored procedure, traduzida, com nota sobre as diferenças de transação e tratamento de erro de cada fornecedor.
 
