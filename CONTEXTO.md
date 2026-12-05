@@ -5,32 +5,7 @@ Documento de retomada. Se a sessão foi reiniciada e o histórico se perdeu,
 convenções já estabelecidas e a ordem de trabalho decidida. Nada aqui precisa
 ser redescoberto.
 
-> ### Em andamento: P07 `engine` (parado a pedido, 2026-12-04)
-
-O P07 era o único projeto em **0/6**. Foi aberto nesta sessão e está **no disco, ainda sem repositório git**, em `para se gabar/p07-engine`.
-
-**A tese:** o plano promete comparar *motor próprio vs. Godot vs. Unreal*, e a comparação só vale sobre algo medível. O que se mede num motor é **determinismo** — condição de existência de lockstep multiplayer, de replays que não são vídeo e de testes de regressão de gameplay. É também a coisa que mais se perde sem ninguém notar, porque um jogo não-determinístico *parece funcionar perfeitamente* em sessão única.
-
-**Pronto e verificado:**
-
-- `DETERMINISMO.md` — spec normativa: Q16.16 em `int64`, **zero `float`**, `mul` por **divisão truncada e nunca `>>`**. A distinção foi medida nas duas linguagens: `-3 >> 16` dá −1 (piso) e `-3 / 65536` dá 0 (truncamento). 12 entidades, 600 ticks, a ordem dos 4 passos é normativa, saída nos ticks 0 e múltiplos de 60.
-- `cpp/engine.cpp` — o motor; compila com `-Wall -Wextra -Werror`.
-- `python/referencia.py` — terceira implementação, **em Python de propósito**: o `//` do Python é piso, então a divisão truncada tem de ser *escrita* em vez de herdada da linguagem. Uma referência que compartilhasse o atalho semântico das outras duas não seria uma terceira opinião, seria a mesma opinião num terceiro sotaque.
-- `esperado/LEIA.md` — derivação à mão do tick 0 completo (12 entidades, 4 valores) e do tick 1 trabalhado passo a passo.
-- `--tick N` nas duas implementações, para que a derivação à mão seja **verificável** e não apenas escrita.
-- **C++ == Python byte a byte** nos dois modos, e o tick 0 confere com a derivação à mão.
-
-> **Erro corrigido pela implementação, e não pela mão.** Eu derivei `px = 44238` no tick 1; as implementações deram `44237`. A conta certa é `53673984 / 65536 = 819` **exato** — eu havia lido o resto de `65536` como sobra fracionária em vez de perceber que era mais um múltiplo inteiro. Está registrado no `LEIA.md` **com a direção da correção**, porque o cruzamento só funcionou por não haver lado privilegiado: se o esperado tivesse saído de uma implementação, o erro teria virado o valor de referência.
-
-**Falta no P07:** o porte **GDScript**, a variante **defeituosa com `float`** que deve divergir, `verifica.sh`, `README.md`, `git init` + repositório + push + CI, e os registros (`registro.lua`, este arquivo, `poliglota/README.md`).
-
-**Sobre o Godot:** `godot3` 3.6.2 já está instalado (65 MB, registrado no `AMBIENTE.md`). Headless funciona com `godot3 --no-window -s arquivo.gd`, e o ponto de entrada de um script `-s` é **`_initialize()`** — um `main()` nunca é chamado e o engine entra no loop para sempre, o que custou 10 minutos de travamento na primeira tentativa.
-
-GDScript seria a **linguagem 89**. C++, C#, Lua, HLSL e GLSL do plano do P07 **já constam** em outros projetos, então o P07 vale mais por fechar um projeto do que por contagem; Blueprints exige conta Epic e está bloqueado.
-
----
-
-## ⚠ Pendência que atravessa sessões: desinstalar o ambiente
+> ### ⚠ Pendência que atravessa sessões: desinstalar o ambiente
 >
 > O portfólio instalou cerca de **11 GB** de compiladores, interpretadores,
 > imagens Docker e a *store* do Nix. **Nada disso está no git** — binários e
@@ -85,13 +60,13 @@ profundidade é descoberto na primeira pergunta técnica.
 
 ## 2. Onde está, medido em 2026-11-16
 
-**88 linguagens distintas, de uma meta declarada de 100.** O número vem da
+**89 linguagens distintas, de uma meta declarada de 100.** O número vem da
 ferramenta, não da mão:
 
     lua5.4 lua/cobertura.lua lua/registro.lua --roadmap ../poliglota/ROADMAP.md
 
-Rodada em `p12-toolbelt/`. A soma por projeto dá **97**; as distintas são
-**88**, e a diferença são **sete sobreposições**: C (P01, P06 e P09),
+Rodada em `p12-toolbelt/`. A soma por projeto dá **99**; as distintas são
+**89**, e a diferença são **oito sobreposições**: C (P01, P06 e P09),
 GraphQL (P04 e P10), Python (P05 e P10), Rust (P01 e P03), SQL (P05, P10 e
 P13), Scala (P03 e P05) e **Tcl (P09 e P12)**.
 
@@ -147,7 +122,7 @@ porque **Rust é a única sobreposição** (P01 e P03), e a ferramenta desconta.
 | **100** | `meta` em `registro.lua` | a meta de linguagens de fato — é contra esta que se mede |
 | ~130 | prosa original do ROADMAP | número de divulgação, nunca foi contado. **Não use** |
 
-**88 de 100 — 88 %. Faltam 12.**
+**89 de 100 — 89 %. Faltam 11.**
 
 ### As 76, com a evidência ao lado
 
@@ -472,6 +447,7 @@ que possa dizer "ok" sem ter verificado.
 | 86 | Java | P08 | `java/Sincroniza.java`: **abriu o P08, que estava em zero**. O núcleo de sincronização offline — o papel que o plano dá a Java, o *módulo legado*. Derivar o esperado do spec **à mão** achou dois defeitos; e uma promessa minha de testar **associatividade** caiu por não ser bem-tipada |
 | 87 | Kotlin | P08 | `kotlin/Sincroniza.kt`: o **mesmo núcleo**, saída idêntica ao Java byte a byte. Sondar as duas antes de escrever achou uma divergência real — o `trim()` do Java remove todo byte `≤ 0x20`, o do Kotlin não. Corrigido em **três lugares**, nenhum deles um comentário. A primeira prova dessa divergência **não provava nada**: o `sed` renomeou a própria função auxiliar |
 | 88 | Objective-C | P08 | `objc/sincroniza.m`: o par do Java, o **iOS legado** — idêntico byte a byte. Sem Xcode nem Clang: GCC + GNUstep, e a diferença para o Objective-C de hoje não é de versão, é **de era** — o GCC tem as adições de **2006** e nunca os literais `@[]`/`@{}` nem os blocos, que vieram do **Clang em 2012**. Matriz medida recurso a recurso antes de escrever |
+| 89 | GDScript | P07 | `gdscript/sim.gd`: a mesma simulação dentro do Godot 3.6.2, **headless**, idêntica ao C++ byte a byte. Abriu o último projeto que estava em zero. O eixo da comparação é **determinismo**, e a prova de que a regra do ponto fixo importa é **medida**: a mesma fonte dá 1 resultado em `int64` e **3 em `double`** sob quatro conjuntos de flags |
 
 A décima primeira é de uma espécie nova e pior: as dez anteriores eram
 instrumentos que diziam "ok" sem verificar. Esta é um **programa errado por
@@ -620,6 +596,11 @@ Dois achados que vieram de números implausíveis, não de hipóteses:
 > **Erro de atribuição, 2026-12-04 (P08/CI).** O `apt-get install kotlin` travou 20+ min e estourou o teto. Eu medi que o pacote puxa **1691 pacotes** na cadeia recursiva, escrevi que *essa* era a causa, e pus a explicação no `ci.yml` e na mensagem do commit. O log do caminho frio refutou: com `DEBIAN_FRONTEND=noninteractive`, a mesma instalação — mesma cadeia de 1691 pacotes — termina em **~2 min**. A causa era um prompt do debconf bloqueando, e o `-qq` escondia a saída que mostraria isso.
 >
 > Medir uma coisa verdadeira não torna verdadeira a causa pendurada nela. O número estava certo; a inferência, não. A correção ficou **escrita no `ci.yml`** em vez de apagada: um comentário que explica a solução pela razão errada é pior que nenhum, porque o próximo leitor acredita nele.
+
+> **Quatro idas de CI para uma resposta de ambiente (P07).** O runner não instala Godot. As duas primeiras idas mudaram comportamento no escuro — troquei o nome do pacote, depois habilitei o `universe` — e a segunda ainda mudou **duas coisas de uma vez**, embaralhando a atribuição. A terceira não mudou comportamento nenhum, só diagnóstico, e respondeu: `Components: main universe restricted multiverse`, `Total package names: 180113`, e nenhum pacote Godot. O espelho do runner não o carrega.
+>
+> O trabalho de CI saiu e a razão ficou no lugar dele. Um check verde que não instala nada é pior que check nenhum.
+
 
 **Auditoria completa das medições** em `p03-otp-mesh/docs/AUDITORIA.md`: toda
 afirmação numérica do README revisada, **7 corrigidas**. Parte das medições de
