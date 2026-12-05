@@ -77,13 +77,15 @@ p14-first-code/
 
 **O que é:** um produto real (ex.: rastreador de orçamento colaborativo), com o **mesmo front-end reimplementado em 3 paradigmas** e um módulo legado PHP sendo estrangulado.
 
-**Linguagens:** TypeScript, JavaScript, HTML, CSS, Sass/SCSS, Elm, PureScript, PHP, Ruby, Dart, GraphQL, CoffeeScript, Crystal
+**Linguagens:** TypeScript, JavaScript, HTML, CSS, Sass/SCSS, Elm, PureScript, PHP, Ruby, Dart, GraphQL, CoffeeScript, Crystal, Haxe
 
 **Por que cada uma entra:** TS/React é o mainstream (precisa estar lá e ser excelente); Elm prova arquitetura MVU com zero runtime exception; PureScript mostra Haskell no browser; Dart/Flutter Web é a quarta via; PHP é o legado honesto (Laravel) com o padrão strangler-fig documentado; Ruby/Rails é o painel admin (onde Rails ainda é o mais rápido de entregar); GraphQL é o contrato entre tudo; CoffeeScript aparece em 1 arquivo *arqueológico* com nota explicando por que morreu — contexto histórico também é domínio.
 
 **Entregável que impressiona:** tabela comparando bundle size, erros em runtime e velocidade de desenvolvimento entre TS/Elm/PureScript, no mesmo produto.
 
 > **Crystal entrou durante a execução, não no plano original.** Ele tem a sintaxe do Ruby quase caractere por caractere e um sistema de tipos estático — então pôr os dois lado a lado **isola o sistema de tipos como única variável**, que é a comparação que as outras doze não conseguem fazer. O plano subiu um item.
+>
+> **Haxe entrou durante a execução, e é a centésima linguagem do portfólio.** Ele compila para JavaScript **e** para PHP — os dois alvos que este projeto já tinha como implementações independentes —, o que torna possível a única pergunta que o resto do diretório não alcança: *"escreva uma vez, rode em qualquer lugar" sobrevive a um `cmp`?* Sobrevive para a referência, e deixa de sobreviver um centavo acima de R$ 2.147.483.647,99, onde o alvo JavaScript **inverte o sinal do total**. O plano subiu um item.
 
 ### P05 — `datalab` : pipeline de dados e ML poliglota
 

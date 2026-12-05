@@ -65,8 +65,8 @@ ferramenta, não da mão:
 
     lua5.4 lua/cobertura.lua lua/registro.lua --roadmap ../poliglota/ROADMAP.md
 
-Rodada em `p12-toolbelt/`. A soma por projeto dá **112**; as distintas são
-**99**, e a diferença são **oito sobreposições**: C (P01, P06 e P09),
+Rodada em `p12-toolbelt/`. A soma por projeto dá **113**; as distintas são
+**100**, e a diferença são **oito sobreposições**: C (P01, P06 e P09),
 GraphQL (P04 e P10), Python (P05 e P10), Rust (P01 e P03), SQL (P05, P10 e
 P13), Scala (P03 e P05) e **Tcl (P09 e P12)**.
 
@@ -122,7 +122,11 @@ porque **Rust é a única sobreposição** (P01 e P03), e a ferramenta desconta.
 | **100** | `meta` em `registro.lua` | a meta de linguagens de fato — é contra esta que se mede |
 | ~130 | prosa original do ROADMAP | número de divulgação, nunca foi contado. **Não use** |
 
-**99 de 100 — 99 %. Falta 1.**
+**100 de 100 — 100 %. META ATINGIDA.**
+
+> Conferido pelo `p12-toolbelt/lua/cobertura.lua`, que é a fonte de verdade da
+> contagem e desconta as **11 sobreposições**: `meta de 100 linguagens ATINGIDA`.
+> A soma por projeto dá **113**; as distintas, **100**.
 
 ### As 76, com a evidência ao lado
 
@@ -461,6 +465,7 @@ que possa dizer "ok" sem ter verificado.
 | 100 | **m4** | P12 | `m4/apt.m4` + `m4/confere.sh`: as **três regras de `apt`** em um lugar em vez de 34. Medido **antes** de escrever: dos **34** `apt-get install` dos 15 repositórios, **5** usavam `--no-install-recommends`, **0** usavam `< /dev/null` e **0** tinham as três. Depois de aplicar: **34/34** em 13 repositórios. Nenhuma quebrava a CI; **uma quebrou** — o `emacs-nox` arrastou o Postfix e o `debconf` dele travou **25 minutos** sem saída. **Nada a instalar**: o `m4` já estava presente. **Três achados:** macro indefinida **não é erro** (sai como texto, código 0, e `-E` não muda); um título com dois-pontos gerou **YAML inválido** sem macro pendente, então a guarda **parseia** em vez de grepar; e o mutante **passou** porque a guarda casava **a própria documentação** — o bloco `run` explica as flags e menciona os nomes |
 | 101 | **Modula-2** | P14 | `modula2/licoes.mod`: as cinco lições idênticas à referência na **primeira execução**. É a linguagem que Wirth escreveu **depois** do Pascal, na ETH, **para ensinar** — e o projeto já tinha Pascal, então o par é a própria progressão de conceitos do currículo. **Achado principal: uma afirmação minha estava errada.** Eu escrevi que `/` sobre `INTEGER` era erro de tipo, transportando a regra do Pascal; ele **compila sem aviso** e `360 / 7 = 51`, igual ao `DIV` — e isso é **pior** para uma linguagem de ensino que a afirmação falsa, porque o operador que o aluno escreve por instinto trunca em silêncio. Daí `afirmacoes.sh`, que mede cada item num programa mínimo. **Também:** `-7 MOD 2 = -1` **discorda do Algol 68** (que dá `1`) e concorda com o C; e a biblioteca existe em **cinco dialetos paralelos** (`m2pim`/`m2iso`/`m2log`/`m2min`/`m2cor`) com módulos diferentes — a fragmentação histórica da linguagem em nome de diretório |
 | 102 | **Crystal** | P04 | `crystal/view.cr`: o **experimento controlado** do projeto. As outras comparações do P04 trocam sintaxe, biblioteca, runtime e tipos **de uma vez**; o Crystal tem a sintaxe do Ruby quase caractere por caractere, então `view.cr` ao lado de `view.rb` **isola o sistema de tipos** como única variável. Idêntico byte a byte na primeira execução. **Achado:** o `Integer` do Ruby é ilimitado e o `Int32` do Crystal não — `Int32::MAX` em centavos é **R$ 21.474.836,47**, e `as_i` sobre `9e9` do JSON **estoura** enquanto `as_i64` não. A escolha de `Int64` é **provada por um mutante** que a desfaz só nas linhas de **código**, nunca nos comentários — o erro cometido no item do `m4` hoje mesmo. E o Crystal **levanta** em vez de dar a volta: entre promover (Ruby), levantar (Crystal) e dar a volta (C), a única indefensável é a terceira |
+| 103 | **Haxe** | P04 | `haxe/View.hx`: **a centésima.** UMA fonte, DOIS alvos — JavaScript e PHP, que o P04 já tem como implementações **independentes**. Os dois idênticos à referência **e entre si**, na primeira execução. A pergunta que só este arquivo pode fazer: *"escreva uma vez, rode em qualquer lugar" sobrevive a um `cmp`?* **Achado:** o `Int` do Haxe é o inteiro do **alvo** — eu supus 2⁵³ e é **32 bits**, porque `Std.int()` no alvo JS compila para `x | 0`. Com **um centavo** de diferença na entrada, `214748364800` dá **`-2.147.483.648,00`** no JS e `2.147.483.648,00` no PHP: **o sinal inverte**. É exatamente a resposta ao estouro que a seção do Crystal chama de indefensável — dar a volta — feita **calada**, com os dois códigos de saída em 0. **E:** o compilador recusa o **literal** (`Float should be Int`) e aceita o **mesmo valor vindo do JSON**, que é o caminho real; o alvo JS **não tem `Sys`** (seis funções `#if js` para imprimir uma linha); e o alvo PHP exige `mbstring` **sem avisar** |
 
 > **O parágrafo que explica a corrupção por `\r` estava corrompido por `\r`.** O bloco acima, sobre o `\r\r\n` neste arquivo, continha **5 caracteres de controle reais** onde devia haver o texto `\r` — nas linhas que diziam "remover todo `\r`" e "trocou `\r\r\n` por...".
 >
