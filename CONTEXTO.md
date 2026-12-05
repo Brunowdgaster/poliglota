@@ -60,13 +60,13 @@ profundidade é descoberto na primeira pergunta técnica.
 
 ## 2. Onde está, medido em 2026-11-16
 
-**90 linguagens distintas, de uma meta declarada de 100.** O número vem da
+**91 linguagens distintas, de uma meta declarada de 100.** O número vem da
 ferramenta, não da mão:
 
     lua5.4 lua/cobertura.lua lua/registro.lua --roadmap ../poliglota/ROADMAP.md
 
-Rodada em `p12-toolbelt/`. A soma por projeto dá **100**; as distintas são
-**90**, e a diferença são **oito sobreposições**: C (P01, P06 e P09),
+Rodada em `p12-toolbelt/`. A soma por projeto dá **101**; as distintas são
+**91**, e a diferença são **oito sobreposições**: C (P01, P06 e P09),
 GraphQL (P04 e P10), Python (P05 e P10), Rust (P01 e P03), SQL (P05, P10 e
 P13), Scala (P03 e P05) e **Tcl (P09 e P12)**.
 
@@ -122,7 +122,7 @@ porque **Rust é a única sobreposição** (P01 e P03), e a ferramenta desconta.
 | **100** | `meta` em `registro.lua` | a meta de linguagens de fato — é contra esta que se mede |
 | ~130 | prosa original do ROADMAP | número de divulgação, nunca foi contado. **Não use** |
 
-**90 de 100 — 90 %. Faltam 10.**
+**91 de 100 — 91 %. Faltam 9.**
 
 ### As 76, com a evidência ao lado
 
@@ -449,6 +449,7 @@ que possa dizer "ok" sem ter verificado.
 | 88 | Objective-C | P08 | `objc/sincroniza.m`: o par do Java, o **iOS legado** — idêntico byte a byte. Sem Xcode nem Clang: GCC + GNUstep, e a diferença para o Objective-C de hoje não é de versão, é **de era** — o GCC tem as adições de **2006** e nunca os literais `@[]`/`@{}` nem os blocos, que vieram do **Clang em 2012**. Matriz medida recurso a recurso antes de escrever |
 | 89 | GDScript | P07 | `gdscript/sim.gd`: a mesma simulação dentro do Godot 3.6.2, **headless**, idêntica ao C++ byte a byte. Abriu o último projeto que estava em zero. O eixo da comparação é **determinismo**, e a prova de que a regra do ponto fixo importa é **medida**: a mesma fonte dá 1 resultado em `int64` e **3 em `double`** sob quatro conjuntos de flags |
 | 90 | bc | P13 | `bc/juros.sh` + `bc/arred.bc`: o **quinto modelo aritmético** do projeto, idêntico ao COBOL byte a byte. O valor não é a precisão arbitrária, é a **ausência** — sem `round()`, sem modo de arredondamento, sem padrão para herdar. Duas mutações: truncar quebra 6 contas, e **meio-para-o-par erra só na 00000003**, o empate declarado — a migração COBOL→.NET quebrando |
+| 91 | Maxima | P05 | `maxima/exato.mac`: **o eixo, não um ponto.** As 13 implementações eram comparadas entre si com tolerância; o Maxima resolve o mesmo OLS em **racionais exatos** (`b0 = 1233/1400`). Achado: as famílias QR e equações normais são **indistinguíveis** no caso bem condicionado (fator 0,75) e as normais são **360 000× piores** no mal — formar `XᵗX` eleva `κ` ao quadrado. **Fecha o P05 em 10/10** |
 
 A décima primeira é de uma espécie nova e pior: as dez anteriores eram
 instrumentos que diziam "ok" sem verificar. Esta é um **programa errado por
@@ -605,6 +606,11 @@ Dois achados que vieram de números implausíveis, não de hipóteses:
 > **Uma mutação certa com a explicação errada (P13/bc).** Mutei a truncagem afirmando que ela quebraria a conta `00000003`, *o empate*. Quebrou a `00000001`: truncar difere de arredondar em **qualquer** fração ≥ meio, não só no empate. A mutação estava certa; a causa que eu pendurei nela, não — o empate exige a outra mutação, meio-para-o-par.
 >
 > A guarda pegou porque eu havia afirmado **qual** conta deveria quebrar, em vez de só exigir que alguma quebrasse. Uma asserção vaga teria passado verde com a explicação errada dentro.
+
+> **O "esperado" guardado não era o valor certo (P05).** Com o referencial exato do Maxima, o `b0` do `dados/esperado/bem.json` divergia do verdadeiro no **13º dígito significativo** (9,2e-15). Ele continua dentro da tolerância declarada e segue válido para o que serve — mas a palavra *esperado* ali significa *"o que uma implementação de referência produziu"*, e não *"o valor certo"*.
+>
+> Pelo mesmo motivo, a afirmação dos 40 % de erro do SQL **ficou mais forte**: era medida contra o Python, e comparar dois flutuantes não decide qual dos dois é o referencial. Contra a verdade, `4,005e-01`.
+
 
 
 
