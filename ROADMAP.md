@@ -165,7 +165,7 @@ p14-first-code/
 
 **O que é:** um conjunto de ferramentas que você realmente usa (deploy, backup, análise de log, automação de desktop), cada uma na linguagem que é a escolha natural naquele terreno.
 
-**Linguagens:** Bash, PowerShell, Perl, AWK, Lua, Tcl, Raku, Groovy, AutoHotkey, VBA, Makefile, Nix, Dockerfile, YAML, HCL
+**Linguagens:** Bash, PowerShell, Perl, AWK, Lua, Tcl, Raku, Groovy, AutoHotkey, VBA, Makefile, Nix, Dockerfile, YAML, HCL, m4
 
 <!-- lint-medicao: ignorar — "10x menos caracteres" é a INTENÇÃO do plano,
      não uma medição; quando for medido, vai para o README do p12 -->
@@ -173,15 +173,19 @@ p14-first-code/
 
 **Entregável que impressiona:** um `nix develop` que levanta o ambiente de *todos* os 14 projetos.
 
+> **`m4` entrou durante a execução, não no plano original.** O portfólio tinha **34** invocações de `apt-get install` nos workflows dos 15 repositórios, e nenhuma carregava as três regras de segurança que uma delas me ensinou a golpe de **25 minutos** de `apt` travado. O m4 gera esse passo de uma declaração única. O plano subiu de 15 para 16 itens, e o `cobertura.lua` **recusou a conta** até esta linha ser escrita — é para isso que a conferência cruzada registro↔ROADMAP existe.
+
 ### P13 — `legacy-bridge` : modernização de legado (a peça mais rara)
 
 **O que é:** um sistema bancário batch em COBOL, com arquivos de tamanho fixo, sendo migrado incrementalmente para .NET/C# com equivalência de regra de negócio provada por testes.
 
-**Linguagens:** COBOL (GnuCOBOL), Delphi/Object Pascal, Visual Basic .NET, C#, REXX, PL/I, RPG, ABAP, Apex, SQL
+**Linguagens:** COBOL (GnuCOBOL), Delphi/Object Pascal, Visual Basic .NET, C#, REXX, PL/I, RPG, ABAP, Apex, SQL, Algol 68
 
 **Por que cada uma entra:** COBOL ainda roda a maior parte do dinheiro do mundo e quase nenhum júnior toca nele — vantagem competitiva pura; Delphi é o cliente desktop legado; VB.NET é a primeira etapa de migração; C# é o destino; REXX é a linguagem de script do mainframe — o que orquestra o JCL e faz o relatório rápido, e a única da lista com aritmética decimal de precisão arbitrária **nativa**; PL/I, RPG, ABAP e Apex entram como **módulos equivalentes documentados** (cada um com 1 regra de negócio traduzida) e ensaio sobre o ecossistema de cada um (mainframe, IBM i, SAP, Salesforce).
 
 **Entregável que impressiona:** suíte de testes que roda a regra no COBOL e no C# e compara a saída byte a byte. É exatamente o que bancos pagam caro para alguém saber fazer.
+
+> **Algol 68 entrou durante a execução, não no plano original.** Ela é a única linguagem do portfólio **sem nenhum tipo decimal** — tem `INT` e `REAL`, nada mais —, o que faz dela o caso puro da lição deste projeto: sem tipo decimal, a única saída correta é fazer tudo em centavos. O plano subiu de 10 para 11 itens.
 
 ### P14 — `first-code` : currículo de programação visual
 
