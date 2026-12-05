@@ -252,14 +252,28 @@ projetadas **e** implementadas, com gramática, montador e compilador.
 | P05 datalab | 10 | **10 — completo** | — |
 | P06 gpu-arena | 8 | **5** — 62 % | **CUDA, Triton, Metal** — bloqueados por **hardware** (não há GPU NVIDIA nem máquina Apple) |
 | P07 engine | 6 | **6 — completo** | — (o 7º item do plano, **Unreal Blueprints**, está fora das 6 planejadas: precisa da Unreal Engine, ~40 GB) |
-| P08 tri-mobile | 5 | **3** — 60 % | **Swift** (precisa de macOS/Xcode); **Dart**, que **não está bloqueado** |
+| P08 tri-mobile | 5 | **4 — 80 %** | **Dart** — **não bloqueado**: já conta no P04, e fechá-lo aqui não sobe as distintas |
 | P09 silicon | 8 | **8 — completo** | — (os 2 itens restantes do plano de 10, **Rust embarcado** e **Arduino C++**, ficam fora das 8 planejadas) |
 | P10 query-lab | 9 | **9 — completo** | T-SQL e PL/SQL pulam por imagens de 1,5 e 2,5 GB, e `QLAB_EXIGE=1` recusa pular |
 | P11 chain | 5 | **3** — 60 % | **Move, Cairo, Rust (Solana), TypeScript** — **nenhum bloqueado** |
 | P12 toolbelt | 12 | **12 — completo** | — |
 | P13 legacy-bridge | 11 | **8** — 73 % | **PL/I** (o classificador negou o binário `plic`); **RPG, ABAP, Apex** — exigem **conta gratuita de terceiro** (PUB400, SAP BTP, Salesforce), **decisão sua** |
 | P14 first-code | 6 | **6 — completo** | — |
-| **TOTAL** | **132** | **119 — 90 %** | **13 itens**, dos quais ~10 bloqueados e **3 fazíveis** |
+| **TOTAL** | **132** | **120 — 91 %** | **12 itens**, dos quais ~9 bloqueados e **3 fazíveis** |
+
+> **Eu classifiquei o Swift como bloqueado três vezes, e estava errado nas
+> três.** Este arquivo dizia *"Swift (precisa de macOS/Xcode)"*, a suíte do
+> P08 dizia *"sem toolchain gratuito aqui"* e o `registro.lua` dizia *"exige
+> baixar o toolchain"*. O pacote `swiftlang` 6.1.3 está no **apt do Ubuntu**,
+> livre e sem cadastro, e compilou de primeira.
+>
+> A causa não foi falta de informação: foi eu ter escrito "bloqueado" **sem
+> rodar `apt-cache policy`** e depois ter copiado a conclusão para três
+> lugares, onde ela virou fato por repetição.
+>
+> Nenhuma guarda pega isso — nenhum programa sabe o que eu deixei de sondar.
+> Por isso os itens ainda marcados como bloqueados abaixo valem **uma nova
+> sondagem antes de qualquer limpeza**, e não confiança.
 
 > **Nota sobre o que "completar um projeto" muda e o que não muda.** O P07
 > fechou com Lua, C#, GLSL e HLSL — e as **linguagens distintas continuaram em

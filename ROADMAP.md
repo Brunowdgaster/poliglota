@@ -127,6 +127,14 @@ p14-first-code/
 
 **Linguagens:** Kotlin, Java, Swift, Objective-C, Dart
 
+> **Feito, dos 5: 4.** O **Swift** entrou em 2026-12-05, pelo `swiftlang`
+> 6.1.3 do apt do Ubuntu — e eu o havia marcado como bloqueado por precisar
+> de macOS/Xcode, o que era **falso**. Não há Xcode nem SwiftUI aqui: o que
+> roda é o núcleo de junção, byte a byte com as outras três.
+>
+> Falta **Dart**, que não está bloqueado — já conta no P04 (`view.dart`),
+> então fechá-lo aqui sobe o P08 para 5/5 sem mover as linguagens distintas.
+
 **Por que cada uma entra:** Kotlin/Compose é o Android moderno; Java entra no módulo legado + interop JNI (realidade de qualquer app antigo); Swift/SwiftUI é o iOS moderno; Objective-C é a ponte de interop com uma lib antiga; Dart/Flutter é a terceira via, com medição de tamanho de binário, tempo de startup e fidelidade de UI.
 
 **Entregável que impressiona:** tabela LOC/startup/tamanho + conclusão argumentada.
