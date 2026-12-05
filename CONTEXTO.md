@@ -243,22 +243,32 @@ projetadas **e** implementadas, com gramática, montador e compilador.
 
 ### Progresso contra o plano
 
-| projeto | planejadas | feitas | o que falta |
+| projeto | plan. | feitas | o que falta, e se está bloqueado |
 |---|---|---|---|
-| P01 metal-vm | 12 | **12 — completo** | — |
-| P02 forge-lang | 15 | **9** — 60 % | Lean 4, Coq, Agda, Idris, Isabelle, TLA+, WebAssembly, Clojure (nenhum bloqueado; Isabelle e o unico sem pacote no apt) |
+| P01 metal-vm | 15 | **15 — completo** | — |
+| P02 forge-lang | 15 | **12** — 80 % | os provadores: **Lean 4** e **TLA+** (o classificador do ambiente negou o instalador), **Agda** (a instalação foi morta por pressão de memória; **só retomo se você pedir**), **Idris** e **Isabelle** (sem pacote no apt) |
 | P03 otp-mesh | 8 | **8 — completo** | — |
-| P04 webstack | 10 | 0 | tudo |
-| P05 datalab | 10 | **9** — 90 % | Wolfram (**bloqueado por cadastro**) |
-| P06 gpu-arena | 8 | **4** — 50 % | WGSL (livre); CUDA/Triton/Metal (**bloqueados por hardware**) |
-| P07 engine | 6 | 0 | tudo |
-| P08 tri-mobile | 5 | 0 | tudo |
-| P09 silicon | 8 | **4** — 50 % | Assembly, Rust, MicroPython, Tcl (nenhum bloqueado) |
-| P10 query-lab | 8 | **8 — completo** | — |
-| P11 chain | 5 | **2** — 40 % | Move, Cairo, Rust (nenhum depende de cadastro) |
-| P12 toolbelt | 11 | **11 — completo** | — |
-| P13 legacy-bridge | 9 | **5** — 56 % | PL/I (**precisa de permissão**); RPG, ABAP, Apex (**bloqueados por cadastro**) |
-| P14 first-code | 5 | **5 — completo** | — |
+| P04 webstack | 14 | **14 — completo** | — |
+| P05 datalab | 10 | **10 — completo** | — |
+| P06 gpu-arena | 8 | **5** — 62 % | **CUDA, Triton, Metal** — bloqueados por **hardware** (não há GPU NVIDIA nem máquina Apple) |
+| P07 engine | 6 | **2** — 33 % | **Unreal Blueprints** (precisa da Unreal Engine, ~40 GB); e **C#, Lua, HLSL/GLSL**, que **não estão bloqueados** — é trabalho que falta |
+| P08 tri-mobile | 5 | **3** — 60 % | **Swift** (precisa de macOS/Xcode); **Dart**, que **não está bloqueado** |
+| P09 silicon | 8 | **7** — 88 % | um entre **Rust embedded**, **MicroPython** e **Arduino C++** — **nenhum bloqueado** |
+| P10 query-lab | 9 | **9 — completo** | T-SQL e PL/SQL pulam por imagens de 1,5 e 2,5 GB, e `QLAB_EXIGE=1` recusa pular |
+| P11 chain | 5 | **3** — 60 % | **Move, Cairo, Rust (Solana), TypeScript** — **nenhum bloqueado** |
+| P12 toolbelt | 12 | **12 — completo** | — |
+| P13 legacy-bridge | 11 | **8** — 73 % | **PL/I** (o classificador negou o binário `plic`); **RPG, ABAP, Apex** — exigem **conta gratuita de terceiro** (PUB400, SAP BTP, Salesforce), **decisão sua** |
+| P14 first-code | 6 | **6 — completo** | — |
+| **TOTAL** | **132** | **114 — 86 %** | **18 itens**, dos quais ~10 bloqueados e **~8 fazíveis** |
+
+> **Esta tabela estava muito errada até 2026-12-05.** Dizia P04 com **0 feitas
+> e "tudo" faltando** (são 14/14 completas), P07 e P08 com 0, e P02 com 9. Era
+> um retrato antigo que nunca foi atualizado — e é o arquivo que sobrevive a um
+> `/clear`, então o erro teria sido lido como verdade numa sessão futura.
+>
+> Os números agora vêm do `p12-toolbelt/lua/cobertura.lua`, que é a fonte de
+> verdade da contagem, e foram conferidos contra ele no dia.
+
 
 > Atenção à diferença entre as duas contagens, que **não** é erro: o P05 feito
 > são 4 aqui e "6 de 10" no seu próprio README, porque Python e SQL já contam
@@ -280,9 +290,14 @@ projetadas **e** implementadas, com gramática, montador e compilador.
 
 ## 3. Repositórios publicados
 
-Nove repositórios públicos, licença MIT, CI verde, na conta `Brunowdgaster`.
-Todos limpos e sincronizados com o remoto em 2026-11-16 (verificado com
-`git status` e `git rev-list --left-right --count HEAD...@{u}`).
+**Quinze** repositórios públicos, licença MIT, **CI verde no commit exato de
+cada um**, na conta `Brunowdgaster`. Todos limpos e sincronizados, verificado
+em **2026-12-05** comparando `git rev-parse HEAD` com a `headSha` da execução
+de CI — porque "CI verde" sem casar o commit pode ser o verde de ontem.
+
+> A frase aqui dizia **"Nove repositórios"** e a tabela abaixo marcava `p04`,
+> `p06`, `p07`, `p08`, `p09` e `p11` como **placeholders**. Nenhum dos dois era
+> verdade: são 15 repositórios e nenhum é placeholder.
 
 | repo | o que é | verificação | linguagens |
 |---|---|---|---|
