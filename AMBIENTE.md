@@ -297,6 +297,8 @@ I/O para 2,8 segundos de CPU.
 | `bc` | ~200 KB | P13 | A calculadora de precisão arbitrária do POSIX. Entra pelo que **não** tem: nenhum `round()`, nenhum modo de arredondamento, nenhum padrão para herdar. Costuma vir na imagem, mas a CI o instala explicitamente porque *"costuma"* não é garantia |
 | `maxima` | ~95 MB | P05 | O sistema de álgebra computacional livre, e o substituto do Wolfram no plano. Usado pela **aritmética racional exata**: resolve o OLS em frações, sem um único arredondamento, dando ao projeto o referencial que 13 implementações em ponto flutuante não podiam dar. **Ressalva medida:** `maxima --version` TRAVA nesta instalação (índice da ajuda não gerado) — conferir com um `--batch-string` mínimo, nunca com `--version` |
 | `jq` | ~1,5 MB | P10 | O processador de JSON em linha de comando, e o **quarto modelo de dados** do `query-lab`: documento. Entra porque faz a travessia de grafo **sem esquema, sem índice e sem `EXPLAIN`** — e porque parseia o próprio CSV, o que impede a comparação de medir o shell em vez da linguagem |
+| `make` | 4.3 | **já estava** (essencial do sistema) | **nada a desinstalar** | declara o grafo de dependências do build do P09, e permite **medir** que ele é incremental |
+| `clojure` | 1.12.0 | ~12 MB (+ JVM já presente) | `sudo apt-get remove --purge clojure` | oitavo porte do verificador do P02; o pacote do Debian é `clojure.main` direto — **`-M` não existe nele** |
 
 > As duas são as **maiores imagens do portfólio por uma ordem de grandeza**, e
 > entram só para as duas linguagens que faltavam no p10. Foram registradas
