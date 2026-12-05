@@ -65,7 +65,7 @@ ferramenta, não da mão:
 
     lua5.4 lua/cobertura.lua lua/registro.lua --roadmap ../poliglota/ROADMAP.md
 
-Rodada em `p12-toolbelt/`. A soma por projeto dá **102**; as distintas são
+Rodada em `p12-toolbelt/`. A soma por projeto dá **105**; as distintas são
 **92**, e a diferença são **oito sobreposições**: C (P01, P06 e P09),
 GraphQL (P04 e P10), Python (P05 e P10), Rust (P01 e P03), SQL (P05, P10 e
 P13), Scala (P03 e P05) e **Tcl (P09 e P12)**.
@@ -451,6 +451,9 @@ que possa dizer "ok" sem ter verificado.
 | 90 | bc | P13 | `bc/juros.sh` + `bc/arred.bc`: o **quinto modelo aritmético** do projeto, idêntico ao COBOL byte a byte. O valor não é a precisão arbitrária, é a **ausência** — sem `round()`, sem modo de arredondamento, sem padrão para herdar. Duas mutações: truncar quebra 6 contas, e **meio-para-o-par erra só na 00000003**, o empate declarado — a migração COBOL→.NET quebrando |
 | 91 | Maxima | P05 | `maxima/exato.mac`: **o eixo, não um ponto.** As 13 implementações eram comparadas entre si com tolerância; o Maxima resolve o mesmo OLS em **racionais exatos** (`b0 = 1233/1400`). Achado: as famílias QR e equações normais são **indistinguíveis** no caso bem condicionado (fator 0,75) e as normais são **360 000× piores** no mal — formar `XᵗX` eleva `κ` ao quadrado. **Fecha o P05 em 10/10** |
 | 92 | jq | P10 | `jq/alcance.jq`: o **quarto modelo de dados** — documento — que o plano não tinha. Sem esquema, sem índice, sem `EXPLAIN`. As três dificuldades que o SQL declara reaparecem num paradigma sem relação com ele, o que é a tese do projeto medida outra vez. **Achado:** o mutante que remove o espelhamento da aresta não muda nada partindo da Ana — nem em `jq` nem em SQL — porque ela tem o menor id e o esquema declara `CHECK (a < b)`. **Fecha o P10 em 9/9** |
+| 93 | Assembly RV32I | P09 | `asm/alu.S`: **a ISA como autoridade.** As três HDLs eram conferidas contra `c/referencia.c`, uma **leitura minha** da especificação. Agora cada operação é executada pela **instrução** correspondente, no `qemu-riscv32`. 4200/4200 na primeira execução. **Achado:** a máscara de 5 bits está no silício — o C escreve `& 31` (sem isso é UB), o Verilog escreve `b[4:0]`, o Assembly **não escreve nada**. **Não conta como distinta: já estava no P01** |
+| 94 | WebAssembly | P02 | `hs/src/Wat.hs`: **segundo backend** do compilador. Liga-se à **AST e não ao bytecode**, porque o WASM **não tem `goto`** — traduzir o bytecode exigiria reconstruir a estrutura de controle que a geração de bytecode acabou de destruir (*relooper*). 8 programas iguais à VM, 8 recusados citando o motivo. **Não conta como distinta: já estava no P01** (`ports/wasm/fvm.wat`) |
+| 95 | Clojure | P02 | `ports/clojure/forge_check.clj`: **oitavo porte**, 23/23 byte a byte na primeira execução. Único runtime **sem TCO**: aguenta **960** expressões encadeadas e estoura em **1024**, contra 20 000 da referência. O **mais curto** dos Lisps (349 linhas) porque **não declara nada**. **Não conta como distinta: já estava no P03** |
 
 A décima primeira é de uma espécie nova e pior: as dez anteriores eram
 instrumentos que diziam "ok" sem verificar. Esta é um **programa errado por
@@ -617,6 +620,15 @@ Dois achados que vieram de números implausíveis, não de hipóteses:
 > Para descobrir isso tentei montar um conjunto com aresta invertida via `.import` do SQLite. As linhas foram **recusadas em silêncio** pelo `CHECK`, e com `stderr` suprimido o banco ficou com duas arestas em vez de quatro — **eu estava a um passo de concluir que o SQL tinha defeito de travessia**, quando o que havia era um `INSERT` rejeitado.
 >
 > O `cobertura.lua` recusou a 9ª linguagem com 8 planejadas, que é o comportamento certo. A resposta foi **emendar o ROADMAP com a razão** — o modelo documento era lacuna do plano — e não subir o contador em silêncio.
+
+> **Eu inflei a contagem, e durou um commit.** Registrei o backend do P02 como `WebAssembly (WAT)` quando o P01 já tinha `WebAssembly` — `ports/wasm/fvm.wat`, 557 linhas de WAT à mão. **É a mesma linguagem sob dois nomes**, e o total subiu de 92 para 93 sem que nada novo tivesse entrado.
+>
+> A inflação só durou porque fui **conferir a lista completa antes de escolher a linguagem seguinte**. Se eu tivesse continuado contando, a meta de 100 teria sido declarada com **99**.
+>
+> Há agora uma guarda no `cobertura.lua` contra nomes que diferem só por sufixo entre parênteses, verificada reintroduzindo o duplicado. Ela é **deliberadamente estreita**: não tenta adivinhar sinônimos (`JS` e `JavaScript`), porque um palpite errado recusaria trabalho legítimo.
+>
+> **E três vezes seguidas** eu supus que uma linguagem era nova e descobri a sobreposição só no fim: Assembly RISC-V (já no P01), Clojure (já no P03) e GLSL/HLSL (que eu ia fazer, e já estavam feitas). A ferramenta era a autoridade desde o começo e eu só a consultava depois de trabalhar.
+
 
 
 
