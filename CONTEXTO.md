@@ -5,7 +5,32 @@ Documento de retomada. Se a sessão foi reiniciada e o histórico se perdeu,
 convenções já estabelecidas e a ordem de trabalho decidida. Nada aqui precisa
 ser redescoberto.
 
-> ### ⚠ Pendência que atravessa sessões: desinstalar o ambiente
+> ### Em andamento: P07 `engine` (parado a pedido, 2026-12-04)
+
+O P07 era o único projeto em **0/6**. Foi aberto nesta sessão e está **no disco, ainda sem repositório git**, em `para se gabar/p07-engine`.
+
+**A tese:** o plano promete comparar *motor próprio vs. Godot vs. Unreal*, e a comparação só vale sobre algo medível. O que se mede num motor é **determinismo** — condição de existência de lockstep multiplayer, de replays que não são vídeo e de testes de regressão de gameplay. É também a coisa que mais se perde sem ninguém notar, porque um jogo não-determinístico *parece funcionar perfeitamente* em sessão única.
+
+**Pronto e verificado:**
+
+- `DETERMINISMO.md` — spec normativa: Q16.16 em `int64`, **zero `float`**, `mul` por **divisão truncada e nunca `>>`**. A distinção foi medida nas duas linguagens: `-3 >> 16` dá −1 (piso) e `-3 / 65536` dá 0 (truncamento). 12 entidades, 600 ticks, a ordem dos 4 passos é normativa, saída nos ticks 0 e múltiplos de 60.
+- `cpp/engine.cpp` — o motor; compila com `-Wall -Wextra -Werror`.
+- `python/referencia.py` — terceira implementação, **em Python de propósito**: o `//` do Python é piso, então a divisão truncada tem de ser *escrita* em vez de herdada da linguagem. Uma referência que compartilhasse o atalho semântico das outras duas não seria uma terceira opinião, seria a mesma opinião num terceiro sotaque.
+- `esperado/LEIA.md` — derivação à mão do tick 0 completo (12 entidades, 4 valores) e do tick 1 trabalhado passo a passo.
+- `--tick N` nas duas implementações, para que a derivação à mão seja **verificável** e não apenas escrita.
+- **C++ == Python byte a byte** nos dois modos, e o tick 0 confere com a derivação à mão.
+
+> **Erro corrigido pela implementação, e não pela mão.** Eu derivei `px = 44238` no tick 1; as implementações deram `44237`. A conta certa é `53673984 / 65536 = 819` **exato** — eu havia lido o resto de `65536` como sobra fracionária em vez de perceber que era mais um múltiplo inteiro. Está registrado no `LEIA.md` **com a direção da correção**, porque o cruzamento só funcionou por não haver lado privilegiado: se o esperado tivesse saído de uma implementação, o erro teria virado o valor de referência.
+
+**Falta no P07:** o porte **GDScript**, a variante **defeituosa com `float`** que deve divergir, `verifica.sh`, `README.md`, `git init` + repositório + push + CI, e os registros (`registro.lua`, este arquivo, `poliglota/README.md`).
+
+**Sobre o Godot:** `godot3` 3.6.2 já está instalado (65 MB, registrado no `AMBIENTE.md`). Headless funciona com `godot3 --no-window -s arquivo.gd`, e o ponto de entrada de um script `-s` é **`_initialize()`** — um `main()` nunca é chamado e o engine entra no loop para sempre, o que custou 10 minutos de travamento na primeira tentativa.
+
+GDScript seria a **linguagem 89**. C++, C#, Lua, HLSL e GLSL do plano do P07 **já constam** em outros projetos, então o P07 vale mais por fechar um projeto do que por contagem; Blueprints exige conta Epic e está bloqueado.
+
+---
+
+## ⚠ Pendência que atravessa sessões: desinstalar o ambiente
 >
 > O portfólio instalou cerca de **11 GB** de compiladores, interpretadores,
 > imagens Docker e a *store* do Nix. **Nada disso está no git** — binários e
