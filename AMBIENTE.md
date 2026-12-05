@@ -315,6 +315,8 @@ I/O para 2,8 segundos de CPU.
 | `dotnet-sdk-10.0` **+ 7 pacotes** | 10.0.115 | **604 MB** | `sudo apt-get remove --purge "dotnet-*"` | o **.NET 10** do P07, a quinta implementação da física. **É o maior `apt` do portfólio** (os 8 pacotes ocupam `/usr/lib/dotnet` inteiro) — registrado com o tamanho à vista justamente porque é o que mais pesa na desinstalação. O que só ele prova: com `<CheckForOverflowUnderflow>` a aritmética fica `checked` e o estouro **levanta**, então é a única das cinco que consegue provar que *nenhuma multiplicação* estourou. O que ele **não** traz, dito primeiro: `/` trunca como em C++, então a concordância no `Tdiv` vem de graça e não é evidência |
 | `micropython` | 1.26.1 | **0,8 MB** | `sudo apt-get remove --purge micropython` | o **MicroPython** do P09, que fecha o projeto em 8/8 rodando a ALU do RV32I idêntica à referência em C nos 5400 casos. Registrado como *Python* na contagem, **não** como 102ª linguagem: ele **implementa** Python, e contá-lo separado infla as distintas de graça. O achado é o eixo que o plano pedia: o idioma normal do CPython — acumular numa lista e `join` — **não cabe** no heap padrão (`MemoryError` em **48.600 bytes**, numa máquina com gigabytes livres), e a correção não foi aumentar o heap, foi trocar para **fluxo**. Nove vezes menor que o CPython no disco, seis vezes mais lento |
 | `swiftlang` + `libswiftlang` | 6.1.3 | **531 MB** | `sudo apt-get remove --purge swiftlang libswiftlang` | o **Swift** do P08, a **102ª linguagem** — e um item que eu havia marcado como *bloqueado por não haver toolchain gratuito*, o que era **falso**: está no apt do Ubuntu, livre e sem cadastro. Segundo maior `apt` do portfólio, depois do .NET. O `.deb` principal tem 510 MB e o `apt-get` **travou** ao instalá-lo (o `dpkg-preconfigure` ficou dormindo em `do_wait` com um filho defunto, sem desempacotar nada por 25 min); resolvido instalando os dois `.deb` do cache direto com `dpkg -i`, que pula o passo do debconf |
+| `dart` | 3.14.0 | **712 MB** | `sudo apt-get remove --purge dart` | o **Dart** do P08, que fecha o projeto em 5/5. **É o maior `apt` do portfólio**, acima do .NET (604 MB) e do Swift (531 MB). Não conta como linguagem nova: o Dart já estava no P04 (`view.dart`) |
+| o **repositório apt do Google** | — | ~0 MB | `sudo rm -f /etc/apt/sources.list.d/dart_stable.list /usr/share/keyrings/dart.gpg && sudo apt-get update` | o SDK do Dart **não está no apt do Ubuntu** (os pacotes com "dart" no nome de lá são a biblioteca de robótica DART e o Dart Sass). Então eu **acrescentei uma fonte apt e uma chave GPG ao sistema** — a única modificação de *confiança do sistema* feita neste portfólio, e por isso registrada em linha própria, com o comando que a desfaz |
 > As duas são as **maiores imagens do portfólio por uma ordem de grandeza**, e
 > entram só para as duas linguagens que faltavam no p10. Foram registradas
 > aqui **antes** de serem baixadas, pela decisão do autor de que a lista de
@@ -342,6 +344,21 @@ I/O para 2,8 segundos de CPU.
 > 3,8 GB, o SQL Server reserva ~2,6 GB e o Oracle pede 2 GB. Então cada
 > `roda.sh` **para o outro banco antes de subir o seu**, e a suíte roda os dois
 > em sequência.
+
+> ### O que **não** está nesta lista, e não deve ser removido
+>
+> Ao instalar o Dart eu descobri que **esta máquina já tinha o SDK**: há um
+> **Flutter em `C:\meu_desenvolvimento\flutter`**, com `dart` 3.10.8 dentro, e
+> ele está no `PATH` do Windows. **Não fui eu que o instalei.**
+>
+> Ele **não entra na lista de remoção** e não deve ser tocado.
+>
+> O que eu instalei foi o `dart` 3.14.0 do apt **dentro do WSL**, porque a
+> suíte do P08 é bash e o `dart` do lado Windows é um script com fim de linha
+> CRLF que o WSL não executa — o erro é
+> ``env: $'bash\r': No such file or directory``.
+>
+> São duas instalações independentes: remover a do apt não afeta o Flutter.
 
 ## No Windows (fora do WSL)
 

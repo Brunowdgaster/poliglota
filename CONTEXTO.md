@@ -252,14 +252,14 @@ projetadas **e** implementadas, com gramática, montador e compilador.
 | P05 datalab | 10 | **10 — completo** | — |
 | P06 gpu-arena | 8 | **5** — 62 % | **CUDA, Triton, Metal** — bloqueados por **hardware** (não há GPU NVIDIA nem máquina Apple) |
 | P07 engine | 6 | **6 — completo** | — (o 7º item do plano, **Unreal Blueprints**, está fora das 6 planejadas: precisa da Unreal Engine, ~40 GB) |
-| P08 tri-mobile | 5 | **4 — 80 %** | **Dart** — **não bloqueado**: já conta no P04, e fechá-lo aqui não sobe as distintas |
+| P08 tri-mobile | 5 | **5 — completo** | — (o APK/IPA e a tabela de *startup*/UI exigem aparelho e SDK que não há aqui, e seguem declarados como **não cumpridos**) |
 | P09 silicon | 8 | **8 — completo** | — (os 2 itens restantes do plano de 10, **Rust embarcado** e **Arduino C++**, ficam fora das 8 planejadas) |
 | P10 query-lab | 9 | **9 — completo** | T-SQL e PL/SQL pulam por imagens de 1,5 e 2,5 GB, e `QLAB_EXIGE=1` recusa pular |
 | P11 chain | 5 | **3** — 60 % | **Move, Cairo, Rust (Solana), TypeScript** — **nenhum bloqueado** |
 | P12 toolbelt | 12 | **12 — completo** | — |
 | P13 legacy-bridge | 11 | **8** — 73 % | **PL/I** (o classificador negou o binário `plic`); **RPG, ABAP, Apex** — exigem **conta gratuita de terceiro** (PUB400, SAP BTP, Salesforce), **decisão sua** |
 | P14 first-code | 6 | **6 — completo** | — |
-| **TOTAL** | **132** | **120 — 91 %** | **12 itens**, dos quais ~9 bloqueados e **3 fazíveis** |
+| **TOTAL** | **132** | **121 — 92 %** | **11 itens**, dos quais **3 impossíveis** (GPU NVIDIA, máquina Apple), **5 bloqueados pelo classificador ou por conta de terceiro**, e **3 do P11** que precisam rodar binário baixado |
 
 > **Eu classifiquei o Swift como bloqueado três vezes, e estava errado nas
 > três.** Este arquivo dizia *"Swift (precisa de macOS/Xcode)"*, a suíte do

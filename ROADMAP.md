@@ -132,8 +132,14 @@ p14-first-code/
 > de macOS/Xcode, o que era **falso**. Não há Xcode nem SwiftUI aqui: o que
 > roda é o núcleo de junção, byte a byte com as outras três.
 >
-> Falta **Dart**, que não está bloqueado — já conta no P04 (`view.dart`),
-> então fechá-lo aqui sobe o P08 para 5/5 sem mover as linguagens distintas.
+> O **Dart** entrou no mesmo dia, pelo repositório apt oficial do Google, e
+> **o P08 fechou 5/5**. Ele não sobe as linguagens distintas: já contava no
+> P04 (`view.dart`).
+>
+> **Segue não cumprido**, e declarado como tal: a tabela de *tamanho de
+> binário*, *tempo de startup* e *fidelidade de UI* que esta linha promete.
+> Ela exige build em aparelho real, e não há SDK do Android nem Xcode aqui.
+> As cinco linguagens estão feitas; a medição de UI não.
 
 **Por que cada uma entra:** Kotlin/Compose é o Android moderno; Java entra no módulo legado + interop JNI (realidade de qualquer app antigo); Swift/SwiftUI é o iOS moderno; Objective-C é a ponte de interop com uma lib antiga; Dart/Flutter é a terceira via, com medição de tamanho de binário, tempo de startup e fidelidade de UI.
 
