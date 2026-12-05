@@ -191,11 +191,13 @@ p14-first-code/
 
 **O que é:** um material de ensino real (para criança/iniciante) implementado nas linguagens educacionais, com a mesma progressão de conceitos.
 
-**Linguagens:** Scratch, Blockly, Logo, Smalltalk, Pascal
+**Linguagens:** Scratch, Blockly, Logo, Smalltalk, Pascal, Modula-2
 
 **Por que cada uma entra:** não é enchimento se for tratado como **design pedagógico**: Logo ensina recursão por geometria; Scratch/Blockly ensinam eventos e concorrência sem sintaxe; Smalltalk é o ambiente vivo (e o berço de OO — ler Smalltalk muda como você escreve OO); Pascal traz o rigor estruturado. Inclui um Blockly embarcado que gera código do P02.
 
 **Entregável que impressiona:** o próprio site do currículo, publicado e usável por alguém real.
+
+> **Modula-2 entrou durante a execução, não no plano original.** Ela é literalmente a linguagem que Wirth escreveu **depois** do Pascal, na ETH, **para ensinar** — e o projeto já tinha Pascal. O par não é mais uma linguagem: é a progressão de conceitos do próprio currículo, aplicada ao projetista em vez do aluno. O plano subiu de 5 para 6 itens.
 
 ---
 

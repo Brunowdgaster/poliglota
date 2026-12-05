@@ -65,8 +65,8 @@ ferramenta, não da mão:
 
     lua5.4 lua/cobertura.lua lua/registro.lua --roadmap ../poliglota/ROADMAP.md
 
-Rodada em `p12-toolbelt/`. A soma por projeto dá **110**; as distintas são
-**97**, e a diferença são **oito sobreposições**: C (P01, P06 e P09),
+Rodada em `p12-toolbelt/`. A soma por projeto dá **111**; as distintas são
+**98**, e a diferença são **oito sobreposições**: C (P01, P06 e P09),
 GraphQL (P04 e P10), Python (P05 e P10), Rust (P01 e P03), SQL (P05, P10 e
 P13), Scala (P03 e P05) e **Tcl (P09 e P12)**.
 
@@ -122,7 +122,7 @@ porque **Rust é a única sobreposição** (P01 e P03), e a ferramenta desconta.
 | **100** | `meta` em `registro.lua` | a meta de linguagens de fato — é contra esta que se mede |
 | ~130 | prosa original do ROADMAP | número de divulgação, nunca foi contado. **Não use** |
 
-**97 de 100 — 97 %. Faltam 3.**
+**98 de 100 — 98 %. Faltam 2.**
 
 ### As 76, com a evidência ao lado
 
@@ -459,6 +459,7 @@ que possa dizer "ok" sem ter verificado.
 | 98 | **PARI/GP** | P11 | `gp/exato.gp`: a **terceira voz**. O projeto comparava Solidity com Vyper na mesma EVM — forte, e **concordância**: as duas emitem as **mesmas instruções** `SDIV`/`SMOD`, então um erro de entendimento sobre negativos apareceria idêntico nas duas. Agora os 14 casos são conferidos contra inteiros **exatos e ilimitados**. **Achado:** a ferramenta trazida como verdade exata **discorda da EVM por padrão** — `-7 ÷ 2` dá **−4** (piso) contra **−3**, e `-7 mod 2` dá **1** contra **−1**. Os dois operadores óbvios erram, e erram exatamente nos casos negativos: uma referência assim seria **pior que nenhuma**, porque carregaria autoridade |
 | 99 | **Algol 68** | P13 | `algol68/juros.a68`: o **avô das estruturadas**, e a única linguagem do portfólio **sem nenhum tipo decimal** — tem `INT` e `REAL`, nada mais. O lote é idêntico ao COBOL byte a byte, em centavos. **Eu esperei uma divergência e ela é impossível**, por duas razões demonstráveis: o campo `S9(7)V99` limita `saldo×taxa` a 1,2×10¹⁴, **75× abaixo de 2⁵³**, e o `ROUND` do Algol 68 já é meio-para-longe-de-zero como o `ROUNDED`. A variante em `REAL` foi **removida** por ser incapaz de divergir. **Achados:** um comentário **não pode citar os delimitadores dele** — `CO` casa como prefixo, então a palavra **COBOL** fecha o comentário, a cerquilha de **C#** abre outro, e a nota que explicava isso não podia nomeá-los; e **`AND` não faz curto-circuito**, então a guarda `saldo /= 0` não protege a divisão do outro lado |
 | 100 | **m4** | P12 | `m4/apt.m4` + `m4/confere.sh`: as **três regras de `apt`** em um lugar em vez de 34. Medido **antes** de escrever: dos **34** `apt-get install` dos 15 repositórios, **5** usavam `--no-install-recommends`, **0** usavam `< /dev/null` e **0** tinham as três. Depois de aplicar: **34/34** em 13 repositórios. Nenhuma quebrava a CI; **uma quebrou** — o `emacs-nox` arrastou o Postfix e o `debconf` dele travou **25 minutos** sem saída. **Nada a instalar**: o `m4` já estava presente. **Três achados:** macro indefinida **não é erro** (sai como texto, código 0, e `-E` não muda); um título com dois-pontos gerou **YAML inválido** sem macro pendente, então a guarda **parseia** em vez de grepar; e o mutante **passou** porque a guarda casava **a própria documentação** — o bloco `run` explica as flags e menciona os nomes |
+| 101 | **Modula-2** | P14 | `modula2/licoes.mod`: as cinco lições idênticas à referência na **primeira execução**. É a linguagem que Wirth escreveu **depois** do Pascal, na ETH, **para ensinar** — e o projeto já tinha Pascal, então o par é a própria progressão de conceitos do currículo. **Achado principal: uma afirmação minha estava errada.** Eu escrevi que `/` sobre `INTEGER` era erro de tipo, transportando a regra do Pascal; ele **compila sem aviso** e `360 / 7 = 51`, igual ao `DIV` — e isso é **pior** para uma linguagem de ensino que a afirmação falsa, porque o operador que o aluno escreve por instinto trunca em silêncio. Daí `afirmacoes.sh`, que mede cada item num programa mínimo. **Também:** `-7 MOD 2 = -1` **discorda do Algol 68** (que dá `1`) e concorda com o C; e a biblioteca existe em **cinco dialetos paralelos** (`m2pim`/`m2iso`/`m2log`/`m2min`/`m2cor`) com módulos diferentes — a fragmentação histórica da linguagem em nome de diretório |
 
 > **O parágrafo que explica a corrupção por `\r` estava corrompido por `\r`.** O bloco acima, sobre o `\r\r\n` neste arquivo, continha **5 caracteres de controle reais** onde devia haver o texto `\r` — nas linhas que diziam "remover todo `\r`" e "trocou `\r\r\n` por...".
 >
