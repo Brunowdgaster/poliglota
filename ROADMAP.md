@@ -139,6 +139,15 @@ p14-first-code/
 
 **Linguagens:** Verilog, SystemVerilog, VHDL, Assembly RISC-V, C, Rust (embedded/embassy), MicroPython, Arduino C++, Makefile, Tcl
 
+> **Feito, dos 10: 8.** O **MicroPython** entrou em 2026-12-05 e fechou a
+> meta declarada do projeto. Ele está contado como **Python**, não como
+> linguagem nova — o MicroPython *implementa* Python, e registrá-lo separado
+> levaria as distintas de 101 para 102 sem que nada de novo tivesse entrado.
+>
+> Ficam fora: **Rust embarcado** e **Arduino C++** (este último tem
+> toolchain livre — `gcc-avr` + `simavr` — e é trabalho que falta, não
+> bloqueio).
+
 **Por que cada uma entra:** Verilog descreve o core; SystemVerilog faz o testbench/verificação (assertions, cobertura) — a parte que separa amador de engenheiro; VHDL reimplementa um módulo (ALU) para mostrar as duas culturas; Tcl é a linguagem real de tooling de EDA (Vivado/Quartus); Rust embedded mostra async sem RTOS; MicroPython e Arduino mostram o espectro produtividade↔controle no mesmo periférico.
 
 **Entregável que impressiona:** waveform + "meu VM do P01 rodando na minha CPU, no meu ISA". Verticalização total, do transistor à linguagem. É a peça mais forte do portfólio.
