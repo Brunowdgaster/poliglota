@@ -60,13 +60,13 @@ profundidade é descoberto na primeira pergunta técnica.
 
 ## 2. Onde está, medido em 2026-11-16
 
-**89 linguagens distintas, de uma meta declarada de 100.** O número vem da
+**90 linguagens distintas, de uma meta declarada de 100.** O número vem da
 ferramenta, não da mão:
 
     lua5.4 lua/cobertura.lua lua/registro.lua --roadmap ../poliglota/ROADMAP.md
 
-Rodada em `p12-toolbelt/`. A soma por projeto dá **99**; as distintas são
-**89**, e a diferença são **oito sobreposições**: C (P01, P06 e P09),
+Rodada em `p12-toolbelt/`. A soma por projeto dá **100**; as distintas são
+**90**, e a diferença são **oito sobreposições**: C (P01, P06 e P09),
 GraphQL (P04 e P10), Python (P05 e P10), Rust (P01 e P03), SQL (P05, P10 e
 P13), Scala (P03 e P05) e **Tcl (P09 e P12)**.
 
@@ -122,7 +122,7 @@ porque **Rust é a única sobreposição** (P01 e P03), e a ferramenta desconta.
 | **100** | `meta` em `registro.lua` | a meta de linguagens de fato — é contra esta que se mede |
 | ~130 | prosa original do ROADMAP | número de divulgação, nunca foi contado. **Não use** |
 
-**89 de 100 — 89 %. Faltam 11.**
+**90 de 100 — 90 %. Faltam 10.**
 
 ### As 76, com a evidência ao lado
 
@@ -448,6 +448,7 @@ que possa dizer "ok" sem ter verificado.
 | 87 | Kotlin | P08 | `kotlin/Sincroniza.kt`: o **mesmo núcleo**, saída idêntica ao Java byte a byte. Sondar as duas antes de escrever achou uma divergência real — o `trim()` do Java remove todo byte `≤ 0x20`, o do Kotlin não. Corrigido em **três lugares**, nenhum deles um comentário. A primeira prova dessa divergência **não provava nada**: o `sed` renomeou a própria função auxiliar |
 | 88 | Objective-C | P08 | `objc/sincroniza.m`: o par do Java, o **iOS legado** — idêntico byte a byte. Sem Xcode nem Clang: GCC + GNUstep, e a diferença para o Objective-C de hoje não é de versão, é **de era** — o GCC tem as adições de **2006** e nunca os literais `@[]`/`@{}` nem os blocos, que vieram do **Clang em 2012**. Matriz medida recurso a recurso antes de escrever |
 | 89 | GDScript | P07 | `gdscript/sim.gd`: a mesma simulação dentro do Godot 3.6.2, **headless**, idêntica ao C++ byte a byte. Abriu o último projeto que estava em zero. O eixo da comparação é **determinismo**, e a prova de que a regra do ponto fixo importa é **medida**: a mesma fonte dá 1 resultado em `int64` e **3 em `double`** sob quatro conjuntos de flags |
+| 90 | bc | P13 | `bc/juros.sh` + `bc/arred.bc`: o **quinto modelo aritmético** do projeto, idêntico ao COBOL byte a byte. O valor não é a precisão arbitrária, é a **ausência** — sem `round()`, sem modo de arredondamento, sem padrão para herdar. Duas mutações: truncar quebra 6 contas, e **meio-para-o-par erra só na 00000003**, o empate declarado — a migração COBOL→.NET quebrando |
 
 A décima primeira é de uma espécie nova e pior: as dez anteriores eram
 instrumentos que diziam "ok" sem verificar. Esta é um **programa errado por
@@ -600,6 +601,11 @@ Dois achados que vieram de números implausíveis, não de hipóteses:
 > **Quatro idas de CI para uma resposta de ambiente (P07).** O runner não instala Godot. As duas primeiras idas mudaram comportamento no escuro — troquei o nome do pacote, depois habilitei o `universe` — e a segunda ainda mudou **duas coisas de uma vez**, embaralhando a atribuição. A terceira não mudou comportamento nenhum, só diagnóstico, e respondeu: `Components: main universe restricted multiverse`, `Total package names: 180113`, e nenhum pacote Godot. O espelho do runner não o carrega.
 >
 > O trabalho de CI saiu e a razão ficou no lugar dele. Um check verde que não instala nada é pior que check nenhum.
+
+> **Uma mutação certa com a explicação errada (P13/bc).** Mutei a truncagem afirmando que ela quebraria a conta `00000003`, *o empate*. Quebrou a `00000001`: truncar difere de arredondar em **qualquer** fração ≥ meio, não só no empate. A mutação estava certa; a causa que eu pendurei nela, não — o empate exige a outra mutação, meio-para-o-par.
+>
+> A guarda pegou porque eu havia afirmado **qual** conta deveria quebrar, em vez de só exigir que alguma quebrasse. Uma asserção vaga teria passado verde com a explicação errada dentro.
+
 
 
 **Auditoria completa das medições** em `p03-otp-mesh/docs/AUDITORIA.md`: toda
