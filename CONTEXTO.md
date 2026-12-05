@@ -299,21 +299,37 @@ de CI — porque "CI verde" sem casar o commit pode ser o verde de ontem.
 > `p06`, `p07`, `p08`, `p09` e `p11` como **placeholders**. Nenhum dos dois era
 > verdade: são 15 repositórios e nenhum é placeholder.
 
-| repo | o que é | verificação | linguagens |
+| repo | o que é | suíte local, medida em 2026-12-05 | ling. |
 |---|---|---|---|
-| [poliglota](https://github.com/Brunowdgaster/poliglota) | índice: roadmap, viabilidade, ambiente, este arquivo | — | — |
-| [metal-vm](https://github.com/Brunowdgaster/metal-vm) | VM de bytecode, 2 referências + 5 portes | 9 casos, 54/54 cross-compat, CI 10/10 | 7 |
-| [forge-lang](https://github.com/Brunowdgaster/forge-lang) | linguagem funcional + compilador + 2 portes do verificador | 39/39, 23/23 byte a byte nos portes | 3 |
-| [otp-mesh](https://github.com/Brunowdgaster/otp-mesh) | plataforma OTP + gateway Go — **completo** | 10/10 + 7/7, CI 9/9 | 8 |
-| [datalab](https://github.com/Brunowdgaster/datalab) | mínimos quadrados em 6 linguagens, com tolerância justificada | 11 verificações | 6 (4 novas) |
-| [query-lab](https://github.com/Brunowdgaster/query-lab) | a mesma pergunta em 6 dialetos, 3 modelos de dados | 22 testes | 6 |
-| [toolbelt](https://github.com/Brunowdgaster/toolbelt) | ferramentas do próprio portfólio — **completo** | 49 testes POSIX + 9 Windows | 11 |
-| [legacy-bridge](https://github.com/Brunowdgaster/legacy-bridge) | lote COBOL migrado para C# e VB.NET, byte a byte | 16 verificações | 3 |
-| [first-code](https://github.com/Brunowdgaster/first-code) | o mesmo currículo em 5 linguagens visuais — **completo** | 39 testes | 5 |
+| [poliglota](https://github.com/Brunowdgaster/poliglota) | índice: roadmap, viabilidade, ambiente, este arquivo | cruzamento `cobertura.lua` ↔ ROADMAP | — |
+| [metal-vm](https://github.com/Brunowdgaster/metal-vm) | VM de bytecode, 2 referências + **10 portes** | **11/11** + **11 casos × 10 portes**, todos 11/11 | 15 |
+| [forge-lang](https://github.com/Brunowdgaster/forge-lang) | linguagem funcional + compilador + provas formais | **57/57** | 12 |
+| [otp-mesh](https://github.com/Brunowdgaster/otp-mesh) | plataforma OTP + gateway Go — **completo** | **11/11** | 8 |
+| [webstack](https://github.com/Brunowdgaster/webstack) | 11 implementações da mesma view, HTML byte a byte | **39/39** | 14 |
+| [datalab](https://github.com/Brunowdgaster/datalab) | mínimos quadrados, com tolerância justificada — **completo** | **18/18** | 10 |
+| [gpu-arena](https://github.com/Brunowdgaster/gpu-arena) | o mesmo kernel em OpenCL, GLSL, HLSL, WGSL e C | **7/7** | 5 |
+| [engine](https://github.com/Brunowdgaster/engine) | física determinística, Godot + C++ | **0 falhas, 0 pulados** | 2 |
+| [tri-mobile](https://github.com/Brunowdgaster/tri-mobile) | a mesma lógica em Objective-C, Kotlin e Java | **0 falhas, 0 pulados** (+ mutante reprovado em 4) | 3 |
+| [silicon](https://github.com/Brunowdgaster/silicon) | ALU em Verilog/SystemVerilog/VHDL, com ALU defeituosa | **0 falhas, 0 pulados** (a defeituosa reprova, como deve) | 7 |
+| [query-lab](https://github.com/Brunowdgaster/query-lab) | a mesma pergunta em 6 dialetos, 3 modelos de dados | **35/35** | 9 |
+| [chain](https://github.com/Brunowdgaster/chain) | cofre em Solidity e Vyper, com terceira voz em PARI/GP | **6/6** | 3 |
+| [toolbelt](https://github.com/Brunowdgaster/toolbelt) | ferramentas do próprio portfólio — **completo** | **54/54** POSIX | 12 |
+| [legacy-bridge](https://github.com/Brunowdgaster/legacy-bridge) | lote COBOL migrado, byte a byte, + Algol 68 | **35/35** | 8 |
+| [first-code](https://github.com/Brunowdgaster/first-code) | o mesmo currículo em 6 linguagens de ensino | **49/49** | 6 |
 
-Pastas locais em `C:\Users\bruno\Desktop\Projetos\para se gabar\`. As
-catorze existem; **`p04`, `p06`, `p07`, `p08`, `p09` e `p11` são placeholders**
-— só `docs/` e `src/` vazios, sem git.
+As catorze pastas locais existem, **todas com git e todas publicadas** — mais a
+`poliglota`, que é o índice. Nenhuma é placeholder.
+
+> **A tabela anterior listava nove repos** e dizia que `p04`, `p06`, `p07`,
+> `p08`, `p09` e `p11` eram *placeholders* com `docs/` e `src/` vazios e sem
+> git. Deixou de ser verdade e o arquivo não acompanhou.
+>
+> **Além do verde da CI, as quinze suítes foram rodadas localmente em
+> 2026-12-05**, e os números acima são os que elas imprimiram. "CI verde" e
+> "a suíte passa aqui" são afirmações diferentes, e vale ter as duas — foi
+> auditando a diferença que apareceu o **verde por omissão** do backend WAT no
+> P02, onde o `wabt` estava instalado num job que não roda a seção.
+
 
 ---
 
