@@ -65,8 +65,8 @@ ferramenta, não da mão:
 
     lua5.4 lua/cobertura.lua lua/registro.lua --roadmap ../poliglota/ROADMAP.md
 
-Rodada em `p12-toolbelt/`. A soma por projeto dá **108**; as distintas são
-**95**, e a diferença são **oito sobreposições**: C (P01, P06 e P09),
+Rodada em `p12-toolbelt/`. A soma por projeto dá **109**; as distintas são
+**96**, e a diferença são **oito sobreposições**: C (P01, P06 e P09),
 GraphQL (P04 e P10), Python (P05 e P10), Rust (P01 e P03), SQL (P05, P10 e
 P13), Scala (P03 e P05) e **Tcl (P09 e P12)**.
 
@@ -122,7 +122,7 @@ porque **Rust é a única sobreposição** (P01 e P03), e a ferramenta desconta.
 | **100** | `meta` em `registro.lua` | a meta de linguagens de fato — é contra esta que se mede |
 | ~130 | prosa original do ROADMAP | número de divulgação, nunca foi contado. **Não use** |
 
-**95 de 100 — 95 %. Faltam 5.**
+**96 de 100 — 96 %. Faltam 4.**
 
 ### As 76, com a evidência ao lado
 
@@ -457,6 +457,7 @@ que possa dizer "ok" sem ter verificado.
 | 96 | **Makefile** | P09 | `Makefile` + `tools/mede_incremental.sh`: o **build como grafo**, não como sequência. O corpus **depende** do gerador, e essa relação existia só na **ordem de duas linhas** do `verifica.sh` — se quebrasse, o sintoma seria conferir a nova referência contra o corpus **antigo**, e passar. Três propriedades medidas com `make -n` (que imprime o plano sem executar), e as três falsificáveis por `make mutantes`. **Achado:** `CC ?= gcc` é **no-op**, porque o `make` predefine `CC = cc` |
 | 97 | **Emacs Lisp** | P02 | `ports/elisp/forge-check.el`: **nono porte**, 23/23 byte a byte. Quinto Lisp, e só entrou por responder o que nenhum outro responde: o limite de recursão é um **número baixo** (`max-lisp-eval-depth` = 1600 → aguenta **208** encadeados, estoura em **224**; folga de **26×**, a mais apertada de todos) e o estouro é **capturável**; e `defvar` tem **escopo dinâmico** mesmo com `lexical-binding: t` — um `let` numa função muda o que **outra lê**. **Achado:** `[[:space:]]` **não casa com nova linha**, porque é definida pela tabela de sintaxe do buffer e não pelo POSIX |
 | 98 | **PARI/GP** | P11 | `gp/exato.gp`: a **terceira voz**. O projeto comparava Solidity com Vyper na mesma EVM — forte, e **concordância**: as duas emitem as **mesmas instruções** `SDIV`/`SMOD`, então um erro de entendimento sobre negativos apareceria idêntico nas duas. Agora os 14 casos são conferidos contra inteiros **exatos e ilimitados**. **Achado:** a ferramenta trazida como verdade exata **discorda da EVM por padrão** — `-7 ÷ 2` dá **−4** (piso) contra **−3**, e `-7 mod 2` dá **1** contra **−1**. Os dois operadores óbvios erram, e erram exatamente nos casos negativos: uma referência assim seria **pior que nenhuma**, porque carregaria autoridade |
+| 99 | **Algol 68** | P13 | `algol68/juros.a68`: o **avô das estruturadas**, e a única linguagem do portfólio **sem nenhum tipo decimal** — tem `INT` e `REAL`, nada mais. O lote é idêntico ao COBOL byte a byte, em centavos. **Eu esperei uma divergência e ela é impossível**, por duas razões demonstráveis: o campo `S9(7)V99` limita `saldo×taxa` a 1,2×10¹⁴, **75× abaixo de 2⁵³**, e o `ROUND` do Algol 68 já é meio-para-longe-de-zero como o `ROUNDED`. A variante em `REAL` foi **removida** por ser incapaz de divergir. **Achados:** um comentário **não pode citar os delimitadores dele** — `CO` casa como prefixo, então a palavra **COBOL** fecha o comentário, a cerquilha de **C#** abre outro, e a nota que explicava isso não podia nomeá-los; e **`AND` não faz curto-circuito**, então a guarda `saldo /= 0` não protege a divisão do outro lado |
 
 > **O parágrafo que explica a corrupção por `\r` estava corrompido por `\r`.** O bloco acima, sobre o `\r\r\n` neste arquivo, continha **5 caracteres de controle reais** onde devia haver o texto `\r` — nas linhas que diziam "remover todo `\r`" e "trocou `\r\r\n` por...".
 >
