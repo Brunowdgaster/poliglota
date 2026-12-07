@@ -5,33 +5,58 @@ Documento de retomada. Se a sessão foi reiniciada e o histórico se perdeu,
 convenções já estabelecidas e a ordem de trabalho decidida. Nada aqui precisa
 ser redescoberto.
 
-> ### ⚠ Pendência que atravessa sessões: desinstalar o ambiente
+> ### ✅ ENCERRADO em 2026-12-06 — e o ambiente já foi removido
 >
-> O portfólio instalou cerca de **11 GB** de compiladores, interpretadores,
-> imagens Docker e a *store* do Nix. **Nada disso está no git** — binários e
-> *toolchains* não são código do projeto.
+> O portfólio está **fechado**: **121 de 132 itens (92 %)**, **102 linguagens
+> distintas**, **10 dos 14 projetos completos**, **15 repositórios com CI
+> verde** no commit publicado. A meta de passar de 100 linguagens foi
+> atingida e **medida**.
 >
-> O registro completo, com data de instalação, licença de cada item e os
-> comandos de remoção, está em **[AMBIENTE.md](AMBIENTE.md)**.
+> A desinstalação, que era a pendência que atravessava sessões, **foi
+> executada**: **46 GB devolvidos** (58 GB → 12 GB), 66 pacotes apt, a store
+> do Nix, 22 GB de imagens Docker e os *toolchains* baixados à mão. O registro
+> do que saiu, medido, está em **[AMBIENTE.md](AMBIENTE.md#executado-em-2026-12-06--46-gb-devolvidos)**.
 >
-> **Isto é uma tarefa pendente do projeto**, decidida pelo autor em
-> 2026-11-17, com a condição escrita nas palavras dele: *"apagar quando
-> terminar todos os projetos e eles estarem **certinhos no GitHub**"*.
+> ### O que isso significa para quem retomar
 >
-> São **três condições**, e o `AMBIENTE.md` traz o comando que verifica cada
-> uma: os 14 repositórios publicados, cada um com **CI verde na última
-> execução**, e a contagem de linguagens conferida pelo `cobertura.lua`.
+> **`verifica.sh` NÃO RODA mais nesta máquina.** Nenhum dos catorze. Para
+> trabalhar num projeto é preciso **reinstalar o toolchain dele** — o
+> `AMBIENTE.md` tem o pacote, a versão e a licença de cada um. Um
+> `verifica.sh` que falha agora não é regressão: é ausência de compilador.
 >
-> **Não remover antes.** Cada projeto depende do seu *toolchain* para o
-> `verifica.sh` passar: remover o `ghc` quebra o p02, o `postgresql` quebra o
-> p10, o Pharo quebra o p14. O custo de esperar é disco, que esta máquina tem
-> de sobra; o de antecipar é reinstalar um projeto inteiro para corrigir uma
-> linha.
+> **A evidência passou a ser a CI.** Em máquina limpa do GitHub Actions, que é
+> mais forte que a minha máquina suja — mas significa que uma mudança local só
+> se confirma depois do push.
 >
-> Dois itens não devem ser removidos pela lista: `sqlmap` e `ffuf` foram
-> instalados antes deste portfólio e não pertencem a ele.
-
-Última atualização: 2026-11-16.
+> **Não remover o Flutter** em `C:\meu_desenvolvimento\flutter` (2,82 GB): é do
+> usuário, pré-existente, e o comando `dart` ainda responde por causa dele.
+> `sqlmap` e `ffuf` também são anteriores a este portfólio.
+>
+> ### Os 11 itens que não entraram
+>
+> | quantos | o que | o impedimento |
+> |---|---|---|
+> | 3 | provadores do P02 | Lean 4 e `tla2tools.jar` negados pelo classificador; Agda morta por pressão de memória (**só retomar se o usuário pedir**) |
+> | 3 | RPG, ABAP, Apex | conta gratuita em PUB400, SAP BTP e Salesforce — decisão do autor |
+> | 2 | Cairo e Move | executar binário de *toolchain* recém-baixado foi negado pelo classificador |
+> | 2 | Triton e Metal | hardware real: Triton exige `sm_70` e esta GPU é `sm_61`; Metal exige macOS |
+> | 1 | **CUDA** | **não é hardware** — ver abaixo |
+>
+> > **E a quarta vez que eu escrevi "bloqueado" sem sondar.** O P06 publicava
+> > *"CUDA e Triton exigem GPU NVIDIA — bloqueado por hardware"*. Esta máquina
+> > **tem** uma GeForce MX150 (2 GB, compute 6.1) e o **WSL2 a enxerga**
+> > (`nvidia-smi` responde lá dentro, `/dev/dxg` existe). Falta só o
+> > `nvidia-cuda-toolkit`, que está no apt e é gratuito.
+> >
+> > O erro foi **generalizar de dois para três**: o `sm_61` bloqueia o Triton
+> > de verdade, o macOS bloqueia o Metal de verdade, e a frase cobriu o CUDA
+> > junto. Corrigido nos dois READMEs em 2026-12-06, com a medição no texto.
+> >
+> > As anteriores foram o **Swift** (declarado sem toolchain gratuito em três
+> > lugares; estava no apt), o **elan**/Lean e o **chezscheme**. A regra está
+> > escrita nos repos — **sondar antes de escrever "bloqueado"** — e foi
+> > violada no próprio arquivo que a enuncia.
+Última atualização: 2026-12-06 — portfólio encerrado e ambiente removido.
 
 ---
 
@@ -58,7 +83,7 @@ profundidade é descoberto na primeira pergunta técnica.
 
 ---
 
-## 2. Onde está, medido em 2026-11-16
+## 2. Onde está, medido em 2026-12-06
 
 **95 linguagens distintas, de uma meta declarada de 100.** O número vem da
 ferramenta, não da mão:

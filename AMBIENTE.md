@@ -314,8 +314,8 @@ I/O para 2,8 segundos de CPU.
 | `spirv-tools` | 2026.1 | ~22,5 MB | `sudo apt-get remove --purge spirv-tools` | `spirv-val` valida os dois módulos do P07 e `spirv-dis` **desmonta** — é de onde sai a contagem de `OpTypeFloat`/`OpF*` (tem de ser 0) e a prova de que o módulo GLSL usa `OpTypeInt 64 1` e o HLSL **não**. Sem desmontar, "o shader é inteiro" seria afirmação; com, é `grep -c` |
 | `dotnet-sdk-10.0` **+ 7 pacotes** | 10.0.115 | **604 MB** | `sudo apt-get remove --purge "dotnet-*"` | o **.NET 10** do P07, a quinta implementação da física. **É o maior `apt` do portfólio** (os 8 pacotes ocupam `/usr/lib/dotnet` inteiro) — registrado com o tamanho à vista justamente porque é o que mais pesa na desinstalação. O que só ele prova: com `<CheckForOverflowUnderflow>` a aritmética fica `checked` e o estouro **levanta**, então é a única das cinco que consegue provar que *nenhuma multiplicação* estourou. O que ele **não** traz, dito primeiro: `/` trunca como em C++, então a concordância no `Tdiv` vem de graça e não é evidência |
 | `micropython` | 1.26.1 | **0,8 MB** | `sudo apt-get remove --purge micropython` | o **MicroPython** do P09, que fecha o projeto em 8/8 rodando a ALU do RV32I idêntica à referência em C nos 5400 casos. Registrado como *Python* na contagem, **não** como 102ª linguagem: ele **implementa** Python, e contá-lo separado infla as distintas de graça. O achado é o eixo que o plano pedia: o idioma normal do CPython — acumular numa lista e `join` — **não cabe** no heap padrão (`MemoryError` em **48.600 bytes**, numa máquina com gigabytes livres), e a correção não foi aumentar o heap, foi trocar para **fluxo**. Nove vezes menor que o CPython no disco, seis vezes mais lento |
-| `swiftlang` + `libswiftlang` | 6.1.3 | **531 MB** | `sudo apt-get remove --purge swiftlang libswiftlang` | o **Swift** do P08, a **102ª linguagem** — e um item que eu havia marcado como *bloqueado por não haver toolchain gratuito*, o que era **falso**: está no apt do Ubuntu, livre e sem cadastro. Segundo maior `apt` do portfólio, depois do .NET. O `.deb` principal tem 510 MB e o `apt-get` **travou** ao instalá-lo (o `dpkg-preconfigure` ficou dormindo em `do_wait` com um filho defunto, sem desempacotar nada por 25 min); resolvido instalando os dois `.deb` do cache direto com `dpkg -i`, que pula o passo do debconf |
-| `dart` | 3.14.0 | **712 MB** | `sudo apt-get remove --purge dart` | o **Dart** do P08, que fecha o projeto em 5/5. **É o maior `apt` do portfólio**, acima do .NET (604 MB) e do Swift (531 MB). Não conta como linguagem nova: o Dart já estava no P04 (`view.dart`) |
+| `swiftlang` + `libswiftlang` | 6.1.3 | **2 410 MB** | `sudo apt-get remove --purge swiftlang libswiftlang` | o **Swift** do P08, a **102ª linguagem** — e um item que eu havia marcado como *bloqueado por não haver toolchain gratuito*, o que era **falso**: está no apt do Ubuntu, livre e sem cadastro. É **de longe o maior `apt` do portfólio** — e os "531 MB" que esta linha dizia antes estavam errados: era o tamanho do **download**, não do instalado. Medido com `dpkg-query -W -f=${Installed-Size}` na hora de remover: **2 328 MB** do `swiftlang` mais 82 MB do `libswiftlang`. Registrar o tamanho do `.deb` como se fosse o do disco subestimou este item em **4,5×**, e o erro só apareceu porque a remoção mediu de novo. O `.deb` principal tem 510 MB e o `apt-get` **travou** ao instalá-lo (o `dpkg-preconfigure` ficou dormindo em `do_wait` com um filho defunto, sem desempacotar nada por 25 min); resolvido instalando os dois `.deb` do cache direto com `dpkg -i`, que pula o passo do debconf |
+| `dart` | 3.14.0 | **712 MB** | `sudo apt-get remove --purge dart` | o **Dart** do P08, que fecha o projeto em 5/5. Segundo maior `apt` do portfólio: o Swift tem 2 410 MB instalados (esta linha dizia que o Dart era o maior, comparando-o com o tamanho do *download* do Swift). Não conta como linguagem nova: o Dart já estava no P04 (`view.dart`) |
 | o **repositório apt do Google** | — | ~0 MB | `sudo rm -f /etc/apt/sources.list.d/dart_stable.list /usr/share/keyrings/dart.gpg && sudo apt-get update` | o SDK do Dart **não está no apt do Ubuntu** (os pacotes com "dart" no nome de lá são a biblioteca de robótica DART e o Dart Sass). Então eu **acrescentei uma fonte apt e uma chave GPG ao sistema** — a única modificação de *confiança do sistema* feita neste portfólio, e por isso registrada em linha própria, com o comando que a desfaz |
 > As duas são as **maiores imagens do portfólio por uma ordem de grandeza**, e
 > entram só para as duas linguagens que faltavam no p10. Foram registradas
@@ -426,6 +426,53 @@ batem nela:
 
 Verificado nesta máquina antes de decidir: não havia Office nem LibreOffice
 instalado, e `Excel.Application`/`Word.Application` não estavam registrados.
+
+## EXECUTADO em 2026-12-06 — 46 GB devolvidos
+
+A limpeza abaixo **foi feita**. O que segue é o registro do que saiu, medido
+antes e depois, não o plano.
+
+| passo | devolveu | medido |
+|---|---|---|
+| `/nix` (store do flake do P12) | **8 GB** | `nix-collect-garbage -d` liberou 6,5 GiB em 5 519 caminhos; o `rm -rf /nix` fechou o resto |
+| imagens e volumes Docker | **22 GB** | 8 imagens, 22,96 GB, 92 % recuperável; o Oracle Free sozinho era 13,8 GB |
+| *toolchains* baixados à mão | **3 GB** | Julia 1,1 GB · Mojo 901 MB · cache do `rattler` 912 MB · V e Odin 478 MB · Pharo 384 MB · `gleam` 29 MB · `scala-cli` 134 MB |
+| 66 pacotes apt (+ `autoremove`) | **~12 GB** | 5,6 GB de `Installed-Size` nos 66, mais as dependências que o `autoremove` levou |
+| `.venv` do P10 e do P11, `~/.solcx`, `~/.cargo` | **246 MB** | 181 + 44 + 15 + 6 MB |
+| AutoHotkey portátil, no Windows | **7,3 MB** | `%LOCALAPPDATA%\ahk2` |
+| **total** | **58 GB → 12 GB** | `df -h /` antes e depois |
+
+Estado final conferido: **0 pacotes em estado quebrado** (`dpkg -l | grep -c
+'^i[FU]'`), `apt-get update` em 0, e nenhum dos 66 pacotes restante.
+
+### O que NÃO saiu, de propósito
+
+| o que | por quê |
+|---|---|
+| **Flutter em `C:\meu_desenvolvimento\flutter`** (2,82 GB) | **é do usuário**, pré-existente, não foi instalado por este portfólio. Conferido intacto depois da limpeza. O comando `dart` ainda responde na máquina **por causa dele** — e isso é o certo, não um resto |
+| `build-essential`, `cmake`, `gcc`, `g++` | removê-los quebraria trabalho não relacionado. São de uso geral, ainda que tenham entrado por este portfólio |
+| `git`, `python3`, `python3-pip`, `python3-venv`, `curl`, `wget`, `unzip`, `jq`, `bc` | idem: ferramenta de uso geral |
+| `sqlmap`, `ffuf` | **anteriores a este portfólio**, já registrados como não sendo dele |
+| `gh` (GitHub CLI, no Windows) | instalação normal do Windows, e sai por Configurações → Aplicativos se não for usada para outra coisa |
+
+### Duas coisas que a remoção corrigiu
+
+**1. O `swiftlang` era 4,5× maior do que este arquivo dizia.** A linha
+registrava **531 MB**, que é o tamanho do **`.deb`**; o `Installed-Size` real
+é **2 328 MB** (mais 82 MB do `libswiftlang`). O erro só apareceu porque medir
+de novo faz parte de remover — e ele propagou: a linha do Dart afirmava ser *o
+maior `apt` do portfólio* comparando o seu tamanho **instalado** com o
+**download** do Swift.
+
+**2. Purgar `postgresql` não remove o PostgreSQL.** O meta-pacote saiu e
+`postgresql-18`, `postgresql-18-jit` e `postgresql-client-18` **ficaram** — 47
+MB e um `psql` que ainda respondia. É o mesmo defeito que este portfólio já
+havia documentado ao instalar o `tcl` explicitamente em vez de deixar o
+`yosys` puxá-lo: **depender de dependência transitiva**, agora na direção da
+remoção. Uma lista de desinstalação escrita a partir da de instalação herda
+essa cegueira, e a única forma de ver foi conferir `command -v` depois.
+
+---
 
 ## Desinstalando
 
