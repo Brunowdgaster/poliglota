@@ -459,6 +459,47 @@ ABAP e Apex, +3) e **baixar ou não** as imagens de T-SQL e PL/SQL (+2, 4 GB).
 - **Licença MIT**, `.gitattributes` com `* text=auto eol=lf`, `.gitignore`.
 - **CI no GitHub Actions**, verde antes de declarar pronto.
 
+### O bloco de apresentação dos READMEs é GERADO — não edite à mão
+
+Entre os marcadores `<!-- APRESENTACAO: gerado por
+p12-toolbelt/lua/apresenta.lua -->` e `<!-- FIM APRESENTACAO -->`, o conteúdo
+do README **vem de `p12-toolbelt/lua/registro.lua`**. Editar ali à mão é
+trabalho perdido: `--escreve` sobrescreve.
+
+```
+cd p12-toolbelt
+lua lua/apresenta.lua lua/registro.lua --confere ..   # falha se algum descolou
+lua lua/apresenta.lua lua/registro.lua --escreve ..   # regenera os 14
+```
+
+O bloco tem, nesta ordem: **"O que este projeto faz"** (`em_poucas_palavras`),
+**"Por que ele existe"** (o portfólio, a numeração, a contagem), as
+linguagens, **as ferramentas** (`ferramentas`) e **o desenvolvimento**
+(`desenvolvimento`).
+
+Os três campos são **obrigatórios**: faltando um, o gerador sai com **66** e
+nomeia o projeto. Isso é deliberado — um texto genérico no lugar pareceria
+explicado sem explicar nada.
+
+> **Por que o `em_poucas_palavras` existe.** Quando perguntaram se um leigo
+> entenderia os READMEs, a resposta medida foi **não em oito dos catorze**: as
+> primeiras frases pressupunham o terreno ("processo BEAM", "contrapressão por
+> descarte", "inferência de Hindley-Milner", "ALU", "RV32I", "EVM", "kernel" —
+> que não é o do Linux).
+>
+> E o bloco gerado **não resolvia**: ele explicava o *portfólio* e listava as
+> *linguagens*. Quem não sabe o que é uma ALU lia "P09 de 14, oito linguagens"
+> e continuava sem saber o que o repositório faz. Os READMEs eram fortes em "o
+> que eu medi" e fracos em "o que é esta coisa".
+>
+> Daí a regra: o parágrafo em português claro vem **primeiro**, antes de
+> qualquer achado técnico, e **explica o termo na frase em que ele aparece**.
+
+> **A contagem certa é "catorze projetos em quinze repositórios".** O décimo
+> quinto é este índice, que não é um projeto. O bloco dizia "um de catorze
+> repositórios" — certo sobre projetos, errado sobre repositórios, e quem
+> abria o perfil no GitHub contava quinze.
+
 ### Medição
 
 - **Sempre reportar dispersão** ao lado do número. Se a dispersão é da ordem do
